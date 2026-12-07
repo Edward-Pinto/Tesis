@@ -1,0 +1,7 @@
+numpy
+opencv-python
+pydicom
+# Solo si tus DICOM están comprimidos (JPEG, JPEG2000...):
+pylibjpeg
+pylibjpeg-libjpeg
+pylibjpeg-openjpeg

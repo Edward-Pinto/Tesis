@@ -1,0 +1,19 @@
+# Comandos (desde la raíz del proyecto) para reproducir la mejor configuración sobre TODO el dataset.
+# Misma estructura de carpetas que run_all.py. Verifica rutas antes de ejecutar.
+
+python src/preprocessing/crop_square.py -i data/processed/Final_preprocessed/step_1/Neumonia/PA -o data/processed/Final_preprocessed/step_2/PA --apply --format dcm --thr 0.05 --min-frac 0.02 --margin 0.01 --max-trim 0.1 --max-black-after 0.15 --min-kept 0.35 --seed 42
+python src/preprocessing/inpainting_marcadores.py --entrada data/processed/Final_preprocessed/step_2/PA --salida data/processed/Final_preprocessed/step_3/inpainting/PA --formato dcm --semilla 42 --umbral-sat 0.995 --area-max-frac 0.005 --area-min-px 3 --dilatacion 5 --radio-inpaint 5 --metodo telea --tophat-kernel 15 --tophat-umbral 0.25 --max-frac-mascara 0.02 --usar-tophat
+python src/preprocessing/reescalado_224.py --entrada data/processed/Final_preprocessed/step_3/inpainting/PA --salida data/processed/Final_preprocessed/step_4/PA --extension dcm --tamano 224 --n-muestras 30 --semilla 42
+python src/preprocessing/normalizacion_percentiles.py --entrada data/processed/Final_preprocessed/step_4/PA/dcm --salida data/processed/Final_preprocessed/step_5/PA --extension dcm --formato npy --p-bajo 0.5 --p-alto 99.8 --n-muestras 30 --semilla 42 --ignorar-fondo
+python src/preprocessing/suavizado_gaussiano.py --entrada data/processed/Final_preprocessed/step_5/PA/datos --salida data/processed/Final_preprocessed/step_6/PA --extension npy --formato npy --sigma 2.5 --n-muestras 30 --semilla 42
+python src/preprocessing/masa_normalizacion.py --entrada data/processed/Final_preprocessed/step_6/PA/datos --salida data/processed/Final_preprocessed/step_7/invertida/PA --extension npy --variante invertida --gamma 0.7 --eps 0.001 --mascara elipse --cy 0.5 --cx 0.5 --ry 0.46 --rx 0.42 --suavidad 0.08 --dtype float32 --n-muestras 30 --semilla 42
+
+python src/preprocessing/baricentro_pipeline/main.py --data-dir data/processed/Final_preprocessed/step_7/invertida/PA/datos --output-dir data/processed/Final_preprocessed/step_8/<nombre_corrida>/invertida/PA --clase neumonia --regs 0.003 --metodos sinkhorn --variantes-bary debiased --tamanos-grupo 2 --pesos aleatorios --peso-min 0.2 --escala-salida suma_pre --semilla 42
+
+# Estos valores NO se pasan por línea de comandos: edítalos en baricentro_pipeline/config.py
+#   CLAHE_CLIP = 0.5
+#   CLAHE_GRID = 4
+#   PERCENTIL_ESCALA = 99.5
+#   STOP_THR = 0.0001
+#   NUM_ITER_MAX = 200000
+#   STAB_THR = None

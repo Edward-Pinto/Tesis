@@ -1,0 +1,8 @@
+numpy
+opencv-python
+pydicom
+scikit-image
+pandas
+tqdm
+# Solo si algun .dcm esta comprimido (JPEG, JPEG2000...):
+# pylibjpeg pylibjpeg-libjpeg pylibjpeg-openjpeg python-gdcm

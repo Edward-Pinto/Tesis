@@ -1,0 +1,10 @@
+numpy>=1.24
+POT>=0.9
+Pillow>=10.0
+scipy>=1.10
+psutil>=5.9
+pydicom>=2.4
+torchvision>=0.15
+
+# Opcional: solo para backend GPU (versión según tu CUDA, ver pytorch.org).
+# torch

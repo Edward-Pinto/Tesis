@@ -1,0 +1,632 @@
+{
+  "0": {
+    "2": {
+      "thr": 0.05,
+      "min_frac": 0.02,
+      "margin": 0.01,
+      "max_trim": 0.1,
+      "size": null,
+      "max_black_after": 0.15,
+      "min_kept": 0.35
+    },
+    "3": {
+      "umbral_sat": 0.99,
+      "area_max_frac": 0.005,
+      "area_min_px": 3,
+      "dilatacion": 5,
+      "radio_inpaint": 5,
+      "metodo": "telea",
+      "usar_tophat": false,
+      "tophat_kernel": 15,
+      "tophat_umbral": 0.25,
+      "max_frac_mascara": 0.02
+    },
+    "4": {
+      "tamano": 224
+    },
+    "5": {
+      "p_bajo": 0.5,
+      "p_alto": 99.5,
+      "ignorar_fondo": false
+    },
+    "6": {
+      "sigma": 2.5
+    },
+    "7": {
+      "variante": "gamma",
+      "gamma": 0.7,
+      "eps": 0.001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08
+    },
+    "8a": {
+      "reg": 0.005,
+      "reg_equivalente": false,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "stab_thr": null
+    },
+    "8b": {
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.0,
+      "clahe_grid": 8
+    }
+  },
+  "1": {
+    "2": {
+      "thr": 0.05,
+      "min_frac": 0.02,
+      "margin": 0.01,
+      "max_trim": 0.1,
+      "size": null,
+      "max_black_after": 0.15,
+      "min_kept": 0.35
+    },
+    "3": {
+      "umbral_sat": 0.99,
+      "area_max_frac": 0.005,
+      "area_min_px": 3,
+      "dilatacion": 5,
+      "radio_inpaint": 5,
+      "metodo": "telea",
+      "usar_tophat": false,
+      "tophat_kernel": 15,
+      "tophat_umbral": 0.25,
+      "max_frac_mascara": 0.02
+    },
+    "4": {
+      "tamano": 224
+    },
+    "5": {
+      "p_bajo": 0.5,
+      "p_alto": 99.5,
+      "ignorar_fondo": false
+    },
+    "6": {
+      "sigma": 2.0
+    },
+    "7": {
+      "variante": "invertida",
+      "gamma": 0.7,
+      "eps": 0.0001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08
+    },
+    "8a": {
+      "reg": 0.003,
+      "reg_equivalente": false,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "stab_thr": null
+    },
+    "8b": {
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.0,
+      "clahe_grid": 8
+    }
+  },
+  "2": {
+    "2": {
+      "thr": 0.03,
+      "min_frac": 0.02,
+      "margin": 0.01,
+      "max_trim": 0.1,
+      "size": null,
+      "max_black_after": 0.15,
+      "min_kept": 0.35
+    },
+    "3": {
+      "umbral_sat": 0.99,
+      "area_max_frac": 0.005,
+      "area_min_px": 3,
+      "dilatacion": 5,
+      "radio_inpaint": 5,
+      "metodo": "telea",
+      "usar_tophat": false,
+      "tophat_kernel": 15,
+      "tophat_umbral": 0.25,
+      "max_frac_mascara": 0.02
+    },
+    "4": {
+      "tamano": 224
+    },
+    "5": {
+      "p_bajo": 0.5,
+      "p_alto": 99.5,
+      "ignorar_fondo": false
+    },
+    "6": {
+      "sigma": 2.0
+    },
+    "7": {
+      "variante": "invertida",
+      "gamma": 0.7,
+      "eps": 0.0001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08
+    },
+    "8a": {
+      "reg": 0.003,
+      "reg_equivalente": false,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "stab_thr": null
+    },
+    "8b": {
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.0,
+      "clahe_grid": 8
+    }
+  },
+  "3": {
+    "2": {
+      "thr": 0.05,
+      "min_frac": 0.02,
+      "margin": 0.01,
+      "max_trim": 0.1,
+      "size": null,
+      "max_black_after": 0.15,
+      "min_kept": 0.35
+    },
+    "3": {
+      "umbral_sat": 0.99,
+      "area_max_frac": 0.005,
+      "area_min_px": 3,
+      "dilatacion": 5,
+      "radio_inpaint": 5,
+      "metodo": "telea",
+      "usar_tophat": true,
+      "tophat_kernel": 15,
+      "tophat_umbral": 0.25,
+      "max_frac_mascara": 0.02
+    },
+    "4": {
+      "tamano": 224
+    },
+    "5": {
+      "p_bajo": 0.5,
+      "p_alto": 99.5,
+      "ignorar_fondo": false
+    },
+    "6": {
+      "sigma": 2.0
+    },
+    "7": {
+      "variante": "invertida",
+      "gamma": 0.7,
+      "eps": 0.0001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08
+    },
+    "8a": {
+      "reg": 0.003,
+      "reg_equivalente": false,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "stab_thr": null
+    },
+    "8b": {
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.0,
+      "clahe_grid": 8
+    }
+  },
+  "4": {
+    "2": {
+      "thr": 0.05,
+      "min_frac": 0.02,
+      "margin": 0.01,
+      "max_trim": 0.1,
+      "size": null,
+      "max_black_after": 0.15,
+      "min_kept": 0.35
+    },
+    "3": {
+      "umbral_sat": 0.99,
+      "area_max_frac": 0.005,
+      "area_min_px": 3,
+      "dilatacion": 5,
+      "radio_inpaint": 5,
+      "metodo": "telea",
+      "usar_tophat": false,
+      "tophat_kernel": 15,
+      "tophat_umbral": 0.25,
+      "max_frac_mascara": 0.02
+    },
+    "4": {
+      "tamano": 224
+    },
+    "5": {
+      "p_bajo": 0.5,
+      "p_alto": 99.5,
+      "ignorar_fondo": false
+    },
+    "6": {
+      "sigma": 2.5
+    },
+    "7": {
+      "variante": "invertida",
+      "gamma": 0.7,
+      "eps": 0.0001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08
+    },
+    "8a": {
+      "reg": 0.003,
+      "reg_equivalente": false,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "stab_thr": null
+    },
+    "8b": {
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.0,
+      "clahe_grid": 8
+    }
+  },
+  "5": {
+    "2": {
+      "thr": 0.05,
+      "min_frac": 0.02,
+      "margin": 0.01,
+      "max_trim": 0.1,
+      "size": null,
+      "max_black_after": 0.15,
+      "min_kept": 0.35
+    },
+    "3": {
+      "umbral_sat": 0.99,
+      "area_max_frac": 0.005,
+      "area_min_px": 3,
+      "dilatacion": 5,
+      "radio_inpaint": 5,
+      "metodo": "telea",
+      "usar_tophat": true,
+      "tophat_kernel": 15,
+      "tophat_umbral": 0.25,
+      "max_frac_mascara": 0.02
+    },
+    "4": {
+      "tamano": 224
+    },
+    "5": {
+      "p_bajo": 0.5,
+      "p_alto": 99.5,
+      "ignorar_fondo": false
+    },
+    "6": {
+      "sigma": 2.5
+    },
+    "7": {
+      "variante": "invertida",
+      "gamma": 0.7,
+      "eps": 0.0001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08
+    },
+    "8a": {
+      "reg": 0.003,
+      "reg_equivalente": false,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "stab_thr": null
+    },
+    "8b": {
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.0,
+      "clahe_grid": 8
+    }
+  },
+  "6": {
+    "2": {
+      "thr": 0.05,
+      "min_frac": 0.02,
+      "margin": 0.01,
+      "max_trim": 0.1,
+      "size": null,
+      "max_black_after": 0.15,
+      "min_kept": 0.35
+    },
+    "3": {
+      "umbral_sat": 0.99,
+      "area_max_frac": 0.005,
+      "area_min_px": 3,
+      "dilatacion": 5,
+      "radio_inpaint": 5,
+      "metodo": "telea",
+      "usar_tophat": false,
+      "tophat_kernel": 15,
+      "tophat_umbral": 0.25,
+      "max_frac_mascara": 0.02
+    },
+    "4": {
+      "tamano": 224
+    },
+    "5": {
+      "p_bajo": 0.5,
+      "p_alto": 99.5,
+      "ignorar_fondo": false
+    },
+    "6": {
+      "sigma": 2.5
+    },
+    "7": {
+      "variante": "gamma",
+      "gamma": 0.7,
+      "eps": 0.0001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08
+    },
+    "8a": {
+      "reg": 0.003,
+      "reg_equivalente": false,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "stab_thr": null
+    },
+    "8b": {
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.0,
+      "clahe_grid": 8
+    }
+  },
+  "7": {
+    "2": {
+      "thr": 0.05,
+      "min_frac": 0.02,
+      "margin": 0.01,
+      "max_trim": 0.1,
+      "size": null,
+      "max_black_after": 0.15,
+      "min_kept": 0.35
+    },
+    "3": {
+      "umbral_sat": 0.99,
+      "area_max_frac": 0.005,
+      "area_min_px": 3,
+      "dilatacion": 5,
+      "radio_inpaint": 5,
+      "metodo": "telea",
+      "usar_tophat": false,
+      "tophat_kernel": 15,
+      "tophat_umbral": 0.25,
+      "max_frac_mascara": 0.02
+    },
+    "4": {
+      "tamano": 224
+    },
+    "5": {
+      "p_bajo": 0.5,
+      "p_alto": 99.5,
+      "ignorar_fondo": false
+    },
+    "6": {
+      "sigma": 2.5
+    },
+    "7": {
+      "variante": "gamma",
+      "gamma": 0.7,
+      "eps": 0.001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08
+    },
+    "8a": {
+      "reg": 0.003,
+      "reg_equivalente": false,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "stab_thr": null
+    },
+    "8b": {
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.0,
+      "clahe_grid": 8
+    }
+  },
+  "8": {
+    "2": {
+      "thr": 0.05,
+      "min_frac": 0.02,
+      "margin": 0.01,
+      "max_trim": 0.1,
+      "size": null,
+      "max_black_after": 0.15,
+      "min_kept": 0.35
+    },
+    "3": {
+      "umbral_sat": 0.99,
+      "area_max_frac": 0.005,
+      "area_min_px": 3,
+      "dilatacion": 5,
+      "radio_inpaint": 5,
+      "metodo": "telea",
+      "usar_tophat": false,
+      "tophat_kernel": 15,
+      "tophat_umbral": 0.25,
+      "max_frac_mascara": 0.02
+    },
+    "4": {
+      "tamano": 224
+    },
+    "5": {
+      "p_bajo": 0.5,
+      "p_alto": 99.5,
+      "ignorar_fondo": false
+    },
+    "6": {
+      "sigma": 2.5
+    },
+    "7": {
+      "variante": "gamma",
+      "gamma": 0.7,
+      "eps": 0.0001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08
+    },
+    "8a": {
+      "reg": 0.005,
+      "reg_equivalente": false,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "stab_thr": null
+    },
+    "8b": {
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.0,
+      "clahe_grid": 8
+    }
+  },
+  "9": {
+    "2": {
+      "thr": 0.05,
+      "min_frac": 0.02,
+      "margin": 0.01,
+      "max_trim": 0.1,
+      "size": null,
+      "max_black_after": 0.15,
+      "min_kept": 0.35
+    },
+    "3": {
+      "umbral_sat": 0.99,
+      "area_max_frac": 0.005,
+      "area_min_px": 3,
+      "dilatacion": 5,
+      "radio_inpaint": 5,
+      "metodo": "telea",
+      "usar_tophat": false,
+      "tophat_kernel": 15,
+      "tophat_umbral": 0.25,
+      "max_frac_mascara": 0.02
+    },
+    "4": {
+      "tamano": 224
+    },
+    "5": {
+      "p_bajo": 0.5,
+      "p_alto": 99.5,
+      "ignorar_fondo": false
+    },
+    "6": {
+      "sigma": 2.5
+    },
+    "7": {
+      "variante": "gamma",
+      "gamma": 0.7,
+      "eps": 0.001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08
+    },
+    "8a": {
+      "reg": 0.005,
+      "reg_equivalente": false,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "stab_thr": null
+    },
+    "8b": {
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.5,
+      "clahe_grid": 4
+    }
+  }
+}

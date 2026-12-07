@@ -1,0 +1,193 @@
+{
+  "fecha": "2026-12-05T01:25:32",
+  "duracion_min": 0.02,
+  "iteraciones": 17,
+  "cota_plan": 17,
+  "backend": "gpu",
+  "n_imagenes": 32,
+  "ids_muestra": [
+    "07c379f0-8ceb-4ba9-84be-cfbb29de8ba5",
+    "091fa211-36c0-42a4-bd7d-c8bced664d9d",
+    "0a9fd225-a33a-47de-849e-156933b21296",
+    "0ab261f9-4eb5-42ab-a9a5-e918904d6356",
+    "16d8d1b9-1430-4043-acb3-d3938a354028",
+    "182d2f6f-1cf5-42a9-a178-9ae0786c9236",
+    "1aeb19e3-7365-4d66-afef-5157a3aca280",
+    "2d5d4cc5-5633-4718-ac7a-61bd0c7dbf4f",
+    "30d44656-0af9-4870-b43c-f83de6cd8f2e",
+    "3d0964c8-b41f-4e3b-a871-fbaca943558b",
+    "3e2db6da-3b64-4388-8098-1c4c037ec03a",
+    "3f2b878e-9e3b-410b-a739-b43d81b98692",
+    "3f30761d-5615-4039-a155-0fd26f461742",
+    "401b69a0-3d07-47f8-bfea-4bc30aa51403",
+    "4206173d-0db2-4f32-80fb-0bd99d5532e1",
+    "4699eae3-390a-4a76-9be0-7646d1a36425",
+    "81b3ca12-841a-4c71-8fde-7fbcb835b6c9",
+    "9911bf13-bce6-4b33-b866-1944aca8fab0",
+    "adce8349-6836-4328-ab63-f356d0bbe298",
+    "aec5b2e5-ceff-4e21-a089-19efcd0c3d45",
+    "b134ec86-1a70-49fa-89cc-b43686c73d0f",
+    "b31ed450-b8e6-4339-8283-dbb754a9094e",
+    "b79d126e-d469-4dc1-82e8-b3167e6b52d3",
+    "b8fa31a7-52ba-4bd1-8b63-0568b6935306",
+    "bc6dd946-0b3f-445f-8d78-3cc39a0b14ae",
+    "bdb97b05-a8f7-4cdc-852f-f5398582eeb8",
+    "bf179444-ea01-417d-b78c-cf9aa42f5e5e",
+    "c3a56044-440d-4163-a813-3c3f6fd5b68b",
+    "c8d798bb-5bcb-4ca0-8b16-e360805aac69",
+    "dad6c631-7bff-4bcf-bdbe-a91a9be2ac01",
+    "dc244dca-9414-4555-a2b0-935933366861",
+    "ec81f707-4d7c-4a97-ab27-048c805f5395"
+  ],
+  "ids_por_clase": {
+    "Lung Opacity": [
+      "07c379f0-8ceb-4ba9-84be-cfbb29de8ba5",
+      "091fa211-36c0-42a4-bd7d-c8bced664d9d",
+      "0a9fd225-a33a-47de-849e-156933b21296",
+      "0ab261f9-4eb5-42ab-a9a5-e918904d6356",
+      "16d8d1b9-1430-4043-acb3-d3938a354028",
+      "182d2f6f-1cf5-42a9-a178-9ae0786c9236",
+      "1aeb19e3-7365-4d66-afef-5157a3aca280",
+      "2d5d4cc5-5633-4718-ac7a-61bd0c7dbf4f",
+      "30d44656-0af9-4870-b43c-f83de6cd8f2e",
+      "3d0964c8-b41f-4e3b-a871-fbaca943558b",
+      "3e2db6da-3b64-4388-8098-1c4c037ec03a",
+      "3f2b878e-9e3b-410b-a739-b43d81b98692",
+      "3f30761d-5615-4039-a155-0fd26f461742",
+      "401b69a0-3d07-47f8-bfea-4bc30aa51403",
+      "4206173d-0db2-4f32-80fb-0bd99d5532e1",
+      "4699eae3-390a-4a76-9be0-7646d1a36425",
+      "81b3ca12-841a-4c71-8fde-7fbcb835b6c9",
+      "9911bf13-bce6-4b33-b866-1944aca8fab0",
+      "adce8349-6836-4328-ab63-f356d0bbe298",
+      "aec5b2e5-ceff-4e21-a089-19efcd0c3d45",
+      "b134ec86-1a70-49fa-89cc-b43686c73d0f",
+      "b31ed450-b8e6-4339-8283-dbb754a9094e",
+      "b79d126e-d469-4dc1-82e8-b3167e6b52d3",
+      "b8fa31a7-52ba-4bd1-8b63-0568b6935306",
+      "bc6dd946-0b3f-445f-8d78-3cc39a0b14ae",
+      "bdb97b05-a8f7-4cdc-852f-f5398582eeb8",
+      "bf179444-ea01-417d-b78c-cf9aa42f5e5e",
+      "c3a56044-440d-4163-a813-3c3f6fd5b68b",
+      "c8d798bb-5bcb-4ca0-8b16-e360805aac69",
+      "dad6c631-7bff-4bcf-bdbe-a91a9be2ac01",
+      "dc244dca-9414-4555-a2b0-935933366861",
+      "ec81f707-4d7c-4a97-ab27-048c805f5395"
+    ]
+  },
+  "ids_por_edad": {
+    "0-19": [
+      "091fa211-36c0-42a4-bd7d-c8bced664d9d",
+      "2d5d4cc5-5633-4718-ac7a-61bd0c7dbf4f",
+      "30d44656-0af9-4870-b43c-f83de6cd8f2e",
+      "3e2db6da-3b64-4388-8098-1c4c037ec03a",
+      "401b69a0-3d07-47f8-bfea-4bc30aa51403",
+      "4699eae3-390a-4a76-9be0-7646d1a36425",
+      "b31ed450-b8e6-4339-8283-dbb754a9094e",
+      "c8d798bb-5bcb-4ca0-8b16-e360805aac69"
+    ],
+    "20-39": [
+      "16d8d1b9-1430-4043-acb3-d3938a354028",
+      "182d2f6f-1cf5-42a9-a178-9ae0786c9236",
+      "81b3ca12-841a-4c71-8fde-7fbcb835b6c9",
+      "adce8349-6836-4328-ab63-f356d0bbe298",
+      "b79d126e-d469-4dc1-82e8-b3167e6b52d3",
+      "c3a56044-440d-4163-a813-3c3f6fd5b68b",
+      "dad6c631-7bff-4bcf-bdbe-a91a9be2ac01",
+      "dc244dca-9414-4555-a2b0-935933366861"
+    ],
+    "40-59": [
+      "07c379f0-8ceb-4ba9-84be-cfbb29de8ba5",
+      "0a9fd225-a33a-47de-849e-156933b21296",
+      "0ab261f9-4eb5-42ab-a9a5-e918904d6356",
+      "1aeb19e3-7365-4d66-afef-5157a3aca280",
+      "3f30761d-5615-4039-a155-0fd26f461742",
+      "4206173d-0db2-4f32-80fb-0bd99d5532e1",
+      "bc6dd946-0b3f-445f-8d78-3cc39a0b14ae",
+      "ec81f707-4d7c-4a97-ab27-048c805f5395"
+    ],
+    "60+": [
+      "3d0964c8-b41f-4e3b-a871-fbaca943558b",
+      "3f2b878e-9e3b-410b-a739-b43d81b98692",
+      "9911bf13-bce6-4b33-b866-1944aca8fab0",
+      "aec5b2e5-ceff-4e21-a089-19efcd0c3d45",
+      "b134ec86-1a70-49fa-89cc-b43686c73d0f",
+      "b8fa31a7-52ba-4bd1-8b63-0568b6935306",
+      "bdb97b05-a8f7-4cdc-852f-f5398582eeb8",
+      "bf179444-ea01-417d-b78c-cf9aa42f5e5e"
+    ]
+  },
+  "muestra_por_edad": true,
+  "num_grupos_eval": 12,
+  "semilla": 42,
+  "semillas": [
+    42,
+    43
+  ],
+  "top_k": 2,
+  "rondas": 1,
+  "etapas": [
+    "8a",
+    "8b"
+  ],
+  "brisque": true,
+  "variantes_bary": [
+    "debiased"
+  ],
+  "rondas_por_etapa": {
+    "8a": 1,
+    "8b": 1
+  },
+  "metricas_score": {
+    "error_dens_rel": [
+      -1,
+      0.5
+    ],
+    "error_nitidez_rel": [
+      -1,
+      0.2
+    ],
+    "SSIM_vs_fuentes": [
+      1,
+      0.1
+    ],
+    "PSNR_vs_fuentes": [
+      1,
+      0.05
+    ],
+    "BRISQUE_generada": [
+      -1,
+      0.0
+    ]
+  },
+  "restricciones": {
+    "nitidez_rel_min": 0.7,
+    "nitidez_rel_max": 1.5,
+    "max_ssim_vs_fuente": 0.95
+  },
+  "python": "3.14.7",
+  "argumentos": {
+    "parametros": "parametros_grid_v4",
+    "dry_run": false,
+    "salida": "results\\gridsearch\\v4_PA",
+    "vista": "PA",
+    "tamano": null,
+    "n_imagenes": null,
+    "n_por_clase": null,
+    "semillas": null,
+    "regs": null,
+    "variante_bary": null,
+    "stop_thr": null,
+    "num_grupos": null,
+    "top_k": null,
+    "rondas": null,
+    "etapas": [
+      "8a",
+      "8b"
+    ],
+    "partir_de": "results\\gridsearch\\v4_partida\\PA.json",
+    "backend": null,
+    "sin_brisque": false,
+    "limpiar_work": false
+  }
+}
