@@ -1,0 +1,12 @@
+# Normalizar finales de línea: guardar siempre LF en el repositorio
+# y también en la copia de trabajo, sin importar la plataforma.
+* text=auto eol=lf
+
+# Archivos binarios (no tocar)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.zip binary
+*.pkl binary
+*.pt binary

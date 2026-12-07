@@ -1,0 +1,45 @@
+# --- Datos que NO se versionan ---
+# Lote sintético completo (5.000 PNG). En el repo va solo la muestra curada de `muestra/`.
+resumen_lote_v3_v4/
+data/processed/lotes_v3_v4/AP/
+data/processed/lotes_v3_v4/PA/
+data/processed/lotes/
+data/processed/lotes_comparativos/
+data/processed/Final_preprocessed/
+data/processed/split/
+data/processed/split_recorted/
+data/processed/*.npy
+data/processed/*.npz
+data/raw/
+zlotes/
+
+# Duplicado del manifiesto v3; la copia canónica está en data/processed/
+Archivos clave/
+
+# --- Resultados pesados o temporales ---
+results/**/work/
+results/**/_cache_eval/
+results/**/csv_iteraciones/
+results/archive/
+results/_backup_*/
+results/_tmp_verif/
+results/inspeccion_visual/work/
+results/inspeccion_visual/imagenes/
+results/inspeccion_visual/figuras/
+results/inspeccion_visual/paneles/
+results/*.zip
+results/*.log
+results/**/*nohup*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Sistema / secretos ---
+Thumbs.db
+.DS_Store
+.env

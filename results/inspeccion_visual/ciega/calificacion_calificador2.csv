@@ -1,0 +1,131 @@
+﻿panel,preferida,contorno_doble_X,contorno_doble_Y,anatomia_plausible_X,anatomia_plausible_Y,artefactos,comentario,calificador,fecha
+panel_001,empate,0,0,1,1,ninguno,,calificador2,2026-12-04
+panel_002,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_003,Y,0,0,2,3,ruido,la x tiene una mancha central en la columna que no me convence,calificador2,2026-12-04
+panel_004,Y,0,0,1,3,ninguno,x borrosa,calificador2,2026-12-04
+panel_005,X,0,0,3,1,ninguno,y borrosa,calificador2,2026-12-04
+panel_006,X,0,0,1,1,ninguno,,calificador2,2026-12-04
+panel_007,X,0,0,3,1,ruido,Mancha en Y,calificador2,2026-12-04
+panel_008,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_009,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_010,Y,0,0,1,2,ninguno,,calificador2,2026-12-04
+panel_011,X,0,0,3,1,ninguno,,calificador2,2026-12-04
+panel_012,X,0,0,1,1,ninguno,,calificador2,2026-12-04
+panel_013,X,0,0,2,2,ninguno,,calificador2,2026-12-04
+panel_014,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_015,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_016,empate,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_017,X,0,0,3,1,ninguno,,calificador2,2026-12-04
+panel_018,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_019,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_020,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_021,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_022,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_023,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_024,Y,0,0,2,3,ruido,en x,calificador2,2026-12-04
+panel_025,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_026,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_027,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_028,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_029,empate,0,0,1,2,ninguno,,calificador2,2026-12-04
+panel_030,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_031,empate,0,0,1,1,ruido,en ambas,calificador2,2026-12-04
+panel_032,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_033,empate,0,0,1,1,ruido,en ambas,calificador2,2026-12-04
+panel_034,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_035,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_036,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_037,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_038,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_039,empate,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_040,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_041,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_042,X,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_043,X,0,0,3,2,ruido,en y,calificador2,2026-12-04
+panel_044,X,0,0,3,1,ruido,en y,calificador2,2026-12-04
+panel_045,X,0,0,3,2,ruido,en y,calificador2,2026-12-04
+panel_046,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_047,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_048,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_049,Y,0,0,3,2,ruido,en y,calificador2,2026-12-04
+panel_050,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_051,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_052,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_053,empate,0,0,2,2,ninguno,,calificador2,2026-12-04
+panel_054,X,0,0,3,1,ruido,en y,calificador2,2026-12-04
+panel_055,Y,0,0,2,2,ninguno,,calificador2,2026-12-04
+panel_056,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_057,Y,0,0,2,3,ruido,en x,calificador2,2026-12-04
+panel_058,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_059,X,0,0,3,1,ninguno,,calificador2,2026-12-04
+panel_060,X,0,0,3,1,ruido,en y,calificador2,2026-12-04
+panel_061,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_062,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_063,X,0,0,3,1,ruido,en y,calificador2,2026-12-04
+panel_064,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_065,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_066,Y,0,0,2,3,ruido,en x,calificador2,2026-12-04
+panel_067,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_068,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_069,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_070,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_071,Y,0,0,1,2,ruido,en x,calificador2,2026-12-04
+panel_072,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_073,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_074,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_075,X,0,0,3,1,ruido,en y,calificador2,2026-12-04
+panel_076,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_077,Y,0,0,1,3,ruido,en y,calificador2,2026-12-04
+panel_078,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_079,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_080,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_081,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_082,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_083,X,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_084,X,0,0,3,1,ruido,en y,calificador2,2026-12-04
+panel_085,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_086,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_087,X,0,0,3,3,ruido,en y,calificador2,2026-12-04
+panel_088,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_089,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_090,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_091,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_092,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_093,X,0,0,3,2,ruido,en y,calificador2,2026-12-04
+panel_094,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_095,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_096,Y,0,0,3,1,ruido,en y,calificador2,2026-12-04
+panel_097,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_098,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_099,X,0,0,3,1,ruido,en y,calificador2,2026-12-04
+panel_100,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_101,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_102,X,0,0,2,2,ninguno,,calificador2,2026-12-04
+panel_103,Y,0,0,1,3,ninguno,,calificador2,2026-12-04
+panel_104,Y,0,0,1,2,ruido,en x,calificador2,2026-12-04
+panel_105,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_106,empate,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_107,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_108,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_109,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_110,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_111,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_112,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_113,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_114,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04
+panel_115,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_116,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_117,Y,0,0,2,3,ninguno,,calificador2,2026-12-04
+panel_118,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_119,X,0,0,3,2,ruido,en y,calificador2,2026-12-04
+panel_120,X,0,0,3,1,ruido,en y,calificador2,2026-12-04
+panel_121,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_122,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_123,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_124,Y,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_125,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_126,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_127,X,0,0,3,2,ninguno,,calificador2,2026-12-04
+panel_128,X,0,0,3,1,ruido,en y,calificador2,2026-12-04
+panel_129,X,0,0,3,3,ninguno,,calificador2,2026-12-04
+panel_130,X,0,0,3,2,ninguno,,calificador2,2026-12-04

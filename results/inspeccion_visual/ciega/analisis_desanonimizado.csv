@@ -1,0 +1,131 @@
+﻿panel,preferida_c1,contorno_doble_X_c1,contorno_doble_Y_c1,anatomia_plausible_X_c1,anatomia_plausible_Y_c1,artefactos_c1,comentario_c1,calificador_c1,fecha_c1,preferida_c2,contorno_doble_X_c2,contorno_doble_Y_c2,anatomia_plausible_X_c2,anatomia_plausible_Y_c2,artefactos_c2,comentario_c2,calificador_c2,fecha_c2,vista,resolucion,par_id,clase,cual_es_X,cual_es_Y,es_repetido,par_repetido_de,pref_c1_metodo,pref_c2_metodo
+panel_001,Y,0,o,2,2,ninguno,,calificador1,,empate,0,0,1,1,ninguno,,calificador2,2026-12-04,AP,224,AP_224_016,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,empate
+panel_002,Y,0,0,1,1,halo,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_006,Lung Opacity,baricentro,euclidiano,False,,euclidiano,baricentro
+panel_003,Y,1,0,1,2,halo,,calificador1,,Y,0,0,2,3,ruido,la x tiene una mancha central en la columna que no me convence,calificador2,2026-12-04,AP,64,AP_64_021,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_004,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,1,3,ninguno,x borrosa,calificador2,2026-12-04,PA,224,PA_224_017,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_005,X,0,1,3,2,ruido,,calificador1,,X,0,0,3,1,ninguno,y borrosa,calificador2,2026-12-04,PA,224,PA_224_003,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_006,X,0,0,2,2,halo,,calificador1,,X,0,0,1,1,ninguno,,calificador2,2026-12-04,AP,64,AP_64_022,Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_007,X,0,1,2,1,ruido,,calificador1,,X,0,0,3,1,ruido,Mancha en Y,calificador2,2026-12-04,PA,64,PA_64_020,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_008,Y,0,0,3,3,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_025,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_009,X,0,1,2,2,ruido,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_030,Normal,baricentro,euclidiano,False,,baricentro,baricentro
+panel_010,Y,1,1,1,2,ninguno,,calificador1,,Y,0,0,1,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_007,Lung Opacity,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_011,X,0,1,3,1,halo,,calificador1,,X,0,0,3,1,ninguno,,calificador2,2026-12-04,PA,224,PA_224_021,Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_012,X,0,1,2,1,borde doble,,calificador1,,X,0,0,1,1,ninguno,,calificador2,2026-12-04,PA,224,PA_224_008,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_013,X,0,0,2,1,halo,brillo alto,calificador1,,X,0,0,2,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_012,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_014,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_017,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_015,Y,1,0,1,3,borde doble,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,PA,224,PA_224_002,Lung Opacity,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_016,empate,1,1,1,1,overlaping,,calificador1,,empate,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_014,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,empate,empate
+panel_017,X,0,1,2,1,ruido,,calificador1,,X,0,0,3,1,ninguno,,calificador2,2026-12-04,PA,64,PA_64_003,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_018,empate,1,1,1,1,ruido,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_005,Lung Opacity,baricentro,euclidiano,False,,empate,euclidiano
+panel_019,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_028,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_020,X,0,1,2,2,ruido,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,224,AP_224_008,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_021,Y,0,0,1,3,halo,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,PA,224,PA_224_027,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_022,empate,0,0,2,2,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_022,Normal,baricentro,euclidiano,False,,empate,euclidiano
+panel_023,Y,0,0,3,3,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_029,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_024,Y,1,0,1,2,halo,,calificador1,,Y,0,0,2,3,ruido,en x,calificador2,2026-12-04,AP,64,AP_64_026,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_025,X,0,0,3,2,halo,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_015,No Lung Opacity / Not Normal,euclidiano,baricentro,True,AP_224_015,euclidiano,euclidiano
+panel_026,empate,1,1,1,1,ruido,,calificador1,,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04,PA,224,PA_224_014,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,empate,euclidiano
+panel_027,X,0,1,3,1,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,224,AP_224_010,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_028,empate,0,0,3,3,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_029,Normal,euclidiano,baricentro,False,,empate,euclidiano
+panel_029,empate,1,1,1,1,ruido,,calificador1,,empate,0,0,1,2,ninguno,,calificador2,2026-12-04,AP,64,AP_64_020,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,empate,empate
+panel_030,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,PA,224,PA_224_022,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_031,empate,1,1,1,1,ruido,,calificador1,,empate,0,0,1,1,ruido,en ambas,calificador2,2026-12-04,AP,224,AP_224_003,Lung Opacity,baricentro,euclidiano,True,AP_224_003,empate,empate
+panel_032,Y,1,1,1,1,ninguno,,calificador1,,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04,AP,64,AP_64_008,Lung Opacity,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_033,empate,1,1,1,1,ninguno,,calificador1,,empate,0,0,1,1,ruido,en ambas,calificador2,2026-12-04,AP,224,AP_224_003,Lung Opacity,euclidiano,baricentro,False,,empate,empate
+panel_034,empate,0,0,2,2,ninguno,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_027,Normal,baricentro,euclidiano,False,,empate,baricentro
+panel_035,X,1,1,2,2,ruido,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_012,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_036,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,PA,224,PA_224_012,No Lung Opacity / Not Normal,baricentro,euclidiano,True,PA_224_012,euclidiano,euclidiano
+panel_037,X,0,1,3,2,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,224,AP_224_024,Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_038,empate,0,0,2,2,ninguno,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_012,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,empate,euclidiano
+panel_039,X,0,0,3,2,halo,brillo alto,calificador1,,empate,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_006,Lung Opacity,euclidiano,baricentro,False,,euclidiano,empate
+panel_040,Y,1,0,1,2,ninguno,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_021,Normal,baricentro,euclidiano,False,,euclidiano,baricentro
+panel_041,Y,1,0,1,2,ruido,,calificador1,,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04,PA,64,PA_64_013,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_042,X,0,1,2,1,ninguno,,calificador1,,X,0,0,1,3,ruido,en x,calificador2,2026-12-04,AP,64,AP_64_024,Normal,baricentro,euclidiano,False,,baricentro,baricentro
+panel_043,X,1,1,2,1,ruido,,calificador1,,X,0,0,3,2,ruido,en y,calificador2,2026-12-04,AP,64,AP_64_027,Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_044,X,0,1,2,1,ruido,,calificador1,,X,0,0,3,1,ruido,en y,calificador2,2026-12-04,PA,64,PA_64_007,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_045,X,0,1,2,1,ruido,,calificador1,,X,0,0,3,2,ruido,en y,calificador2,2026-12-04,PA,64,PA_64_005,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_046,X,0,0,3,2,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,224,AP_224_009,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_047,Y,1,0,1,3,ninguno,,calificador1,,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04,PA,224,PA_224_026,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_048,empate,0,0,2,2,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_029,Normal,euclidiano,baricentro,False,,empate,baricentro
+panel_049,X,0,1,2,1,ninguno,,calificador1,,Y,0,0,3,2,ruido,en y,calificador2,2026-12-04,PA,64,PA_64_025,Normal,euclidiano,baricentro,False,,euclidiano,baricentro
+panel_050,empate,1,1,1,1,ninguno,un pulmon practicamente desaparecio en una de las imagenes padre,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_010,Lung Opacity,euclidiano,baricentro,False,,empate,euclidiano
+panel_051,empate,0,0,2,2,halo,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_028,Normal,euclidiano,baricentro,False,,empate,euclidiano
+panel_052,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_002,Lung Opacity,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_053,Y,1,0,1,2,ruido,,calificador1,,empate,0,0,2,2,ninguno,,calificador2,2026-12-04,AP,64,AP_64_014,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,empate
+panel_054,X,0,1,2,1,ruido,,calificador1,,X,0,0,3,1,ruido,en y,calificador2,2026-12-04,PA,64,PA_64_014,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_055,empate,0,0,1,1,ruido,,calificador1,,Y,0,0,2,2,ninguno,,calificador2,2026-12-04,AP,64,AP_64_011,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,empate,baricentro
+panel_056,empate,0,0,2,2,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,64,PA_64_011,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,empate,baricentro
+panel_057,Y,1,0,1,3,ninguno,,calificador1,,Y,0,0,2,3,ruido,en x,calificador2,2026-12-04,PA,64,PA_64_030,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_058,Y,1,0,1,2,ninguno,,calificador1,,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04,PA,64,PA_64_015,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_059,X,0,1,3,1,ruido,,calificador1,,X,0,0,3,1,ninguno,,calificador2,2026-12-04,PA,64,PA_64_026,Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_060,X,0,1,2,1,ninguno,,calificador1,,X,0,0,3,1,ruido,en y,calificador2,2026-12-04,AP,64,AP_64_010,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_061,X,0,0,3,2,halo,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_018,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_062,X,0,1,2,2,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_008,Lung Opacity,euclidiano,baricentro,False,,euclidiano,baricentro
+panel_063,X,0,1,2,2,ninguno,,calificador1,,X,0,0,3,1,ruido,en y,calificador2,2026-12-04,AP,64,AP_64_018,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_064,empate,1,1,1,1,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,64,AP_64_002,Lung Opacity,euclidiano,baricentro,False,,empate,euclidiano
+panel_065,X,0,0,3,3,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,224,AP_224_007,Lung Opacity,euclidiano,baricentro,True,AP_224_007,euclidiano,euclidiano
+panel_066,Y,1,0,2,2,ninguno,,calificador1,,Y,0,0,2,3,ruido,en x,calificador2,2026-12-04,PA,64,PA_64_023,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_067,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_004,Lung Opacity,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_068,Y,1,0,1,2,ninguno,,calificador1,,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04,AP,64,AP_64_010,Lung Opacity,baricentro,euclidiano,True,AP_64_010,euclidiano,euclidiano
+panel_069,empate,0,0,3,3,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_026,Normal,baricentro,euclidiano,False,,empate,euclidiano
+panel_070,empate,0,0,2,2,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_001,Lung Opacity,euclidiano,baricentro,False,,empate,baricentro
+panel_071,Y,1,0,1,2,ninguno,,calificador1,,Y,0,0,1,2,ruido,en x,calificador2,2026-12-04,AP,64,AP_64_009,Lung Opacity,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_072,X,0,0,3,2,ruido,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,224,AP_224_019,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_073,Y,0,0,3,3,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_022,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_074,Y,1,0,2,2,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_012,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_075,X,0,1,3,1,ninguno,,calificador1,,X,0,0,3,1,ruido,en y,calificador2,2026-12-04,PA,224,PA_224_020,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_076,empate,0,0,2,2,ruido,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_008,Lung Opacity,baricentro,euclidiano,True,AP_224_008,empate,euclidiano
+panel_077,Y,1,0,1,3,ninguno,,calificador1,,Y,0,0,1,3,ruido,en y,calificador2,2026-12-04,PA,224,PA_224_004,Lung Opacity,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_078,empate,0,0,3,3,ninguno,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_030,Normal,euclidiano,baricentro,True,AP_224_030,empate,euclidiano
+panel_079,X,0,0,3,3,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,224,AP_224_027,Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_080,X,0,0,3,2,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,224,PA_224_009,Lung Opacity,euclidiano,baricentro,False,,euclidiano,baricentro
+panel_081,X,0,1,2,3,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_011,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,baricentro,euclidiano
+panel_082,empate,0,0,2,2,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_023,Normal,baricentro,euclidiano,False,,empate,euclidiano
+panel_083,Y,1,0,2,2,ninguno,,calificador1,,X,0,0,1,3,ruido,en x,calificador2,2026-12-04,PA,64,PA_64_018,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,baricentro
+panel_084,empate,1,1,1,1,ruido,Mucho brillo no distingue nada,calificador1,,X,0,0,3,1,ruido,en y,calificador2,2026-12-04,AP,64,AP_64_004,Lung Opacity,euclidiano,baricentro,False,,empate,euclidiano
+panel_085,X,0,1,3,2,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_013,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_086,empate,1,1,1,1,ruido,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_010,Lung Opacity,baricentro,euclidiano,False,,empate,euclidiano
+panel_087,X,0,1,3,1,ninguno,,calificador1,,X,0,0,3,3,ruido,en y,calificador2,2026-12-04,PA,224,PA_224_015,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_088,Y,1,0,1,2,ninguno,,calificador1,,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04,AP,64,AP_64_016,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_089,Y,1,0,1,2,ruido,,calificador1,,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04,AP,64,AP_64_015,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_090,X,0,1,3,2,ruido,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_030,Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_091,empate,0,0,2,2,ninguno,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_029,Normal,euclidiano,baricentro,False,,empate,euclidiano
+panel_092,empate,0,0,2,2,ninguno,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_013,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,empate,baricentro
+panel_093,X,0,1,3,1,ninguno,,calificador1,,X,0,0,3,2,ruido,en y,calificador2,2026-12-04,PA,224,PA_224_028,Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_094,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,PA,224,PA_224_024,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_095,X,0,0,3,2,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_016,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_096,X,0,1,2,1,ruido,,calificador1,,Y,0,0,3,1,ruido,en y,calificador2,2026-12-04,PA,64,PA_64_028,Normal,euclidiano,baricentro,False,,euclidiano,baricentro
+panel_097,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,PA,224,PA_224_011,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_098,empate,0,0,3,3,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_018,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,empate,euclidiano
+panel_099,X,1,1,2,1,ninguno,,calificador1,,X,0,0,3,1,ruido,en y,calificador2,2026-12-04,PA,64,PA_64_004,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_100,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_007,Lung Opacity,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_101,X,0,1,3,2,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_025,Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_102,empate,1,1,1,1,ruido,"mucho brillo, no distingo los pulmones.",calificador1,,X,0,0,2,2,ninguno,,calificador2,2026-12-04,AP,64,AP_64_003,Lung Opacity,baricentro,euclidiano,False,,empate,baricentro
+panel_103,Y,1,1,2,2,ninguno,,calificador1,,Y,0,0,1,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_005,Lung Opacity,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_104,Y,1,0,1,2,ninguno,,calificador1,,Y,0,0,1,2,ruido,en x,calificador2,2026-12-04,AP,64,AP_64_030,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_105,empate,0,0,2,2,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_024,Normal,baricentro,euclidiano,False,,empate,euclidiano
+panel_106,empate,0,0,1,1,ninguno,,calificador1,,empate,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_006,Lung Opacity,baricentro,euclidiano,False,,empate,empate
+panel_107,X,0,0,2,2,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,64,PA_64_017,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_108,empate,0,0,2,2,ninguno,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_023,Normal,euclidiano,baricentro,True,AP_64_023,empate,euclidiano
+panel_109,Y,1,0,2,3,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,224,PA_224_023,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_110,X,0,0,3,2,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_001,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_111,X,0,0,2,2,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,224,AP_224_020,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_112,empate,0,0,3,3,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_015,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,empate,euclidiano
+panel_113,empate,1,1,1,1,ruido,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,64,AP_64_019,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,empate,euclidiano
+panel_114,Y,1,0,1,2,ruido,,calificador1,,Y,0,0,1,3,ruido,en x,calificador2,2026-12-04,PA,64,PA_64_019,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_115,X,0,1,2,1,brillo alto,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,64,AP_64_007,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_116,Y,0,0,3,3,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_023,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_117,Y,1,0,2,2,ninguno,,calificador1,,Y,0,0,2,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_025,Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_118,X,0,0,2,1,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,64,PA_64_001,Lung Opacity,baricentro,euclidiano,False,,baricentro,baricentro
+panel_119,X,0,1,2,2,ninguno,,calificador1,,X,0,0,3,2,ruido,en y,calificador2,2026-12-04,PA,64,PA_64_021,Normal,euclidiano,baricentro,True,PA_64_021,euclidiano,euclidiano
+panel_120,X,0,1,3,2,ninguno,,calificador1,,X,0,0,3,1,ruido,en y,calificador2,2026-12-04,PA,224,PA_224_019,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_121,X,0,0,3,3,ninguno,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,224,AP_224_001,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_122,empate,0,0,2,2,ninguno,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_009,Lung Opacity,euclidiano,baricentro,False,,empate,euclidiano
+panel_123,empate,1,1,1,1,ruido,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,AP,64,AP_64_017,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,empate,baricentro
+panel_124,Y,0,0,2,3,ninguno,,calificador1,,Y,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_016,No Lung Opacity / Not Normal,baricentro,euclidiano,False,,euclidiano,euclidiano
+panel_125,X,0,0,3,3,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,224,AP_224_013,No Lung Opacity / Not Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_126,X,0,1,3,1,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,AP,224,AP_224_021,Normal,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_127,empate,0,0,2,2,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,64,PA_64_002,Lung Opacity,baricentro,euclidiano,False,,empate,baricentro
+panel_128,X,0,1,3,2,ninguno,,calificador1,,X,0,0,3,1,ruido,en y,calificador2,2026-12-04,PA,224,PA_224_005,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
+panel_129,empate,0,0,2,2,ninguno,,calificador1,,X,0,0,3,3,ninguno,,calificador2,2026-12-04,PA,64,PA_64_002,Lung Opacity,euclidiano,baricentro,True,PA_64_002,empate,euclidiano
+panel_130,X,0,0,3,3,ninguno,,calificador1,,X,0,0,3,2,ninguno,,calificador2,2026-12-04,PA,224,PA_224_006,Lung Opacity,euclidiano,baricentro,False,,euclidiano,euclidiano
