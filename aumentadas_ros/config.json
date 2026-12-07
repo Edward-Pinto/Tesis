@@ -1,0 +1,20 @@
+{
+  "n": 100,
+  "clase": 1,
+  "tamano": 224,
+  "semilla": 42,
+  "ecualizar": true,
+  "flip_h": false,
+  "rot_max": 10,
+  "trasl_max": 0.05,
+  "zoom_rango": [
+    0.9,
+    1.1
+  ],
+  "contraste_rango": [
+    0.9,
+    1.1
+  ],
+  "brillo_max": 0.1,
+  "n_fuentes": 6012
+}
