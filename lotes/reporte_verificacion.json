@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-10T02:40:00+00:00",
+  "generado": "2026-12-10T02:45:57+00:00",
   "lotes_dir": "lotes",
   "profundo": true,
   "total_pares": 3522,
@@ -37,6 +37,9 @@
       "tiempo_s_media": 3.69,
       "tiempo_s_max": 5.61,
       "tiempo_s_total": 6493.44,
+      "memoria_mb_min": null,
+      "memoria_mb_media": null,
+      "memoria_mb_max": null,
       "frac_saturada_max": 0.001016,
       "suma_bary_min": 1.0,
       "suma_bary_max": 1.0,
@@ -77,6 +80,9 @@
           "tiempo_s_media": 3.8,
           "tiempo_s_max": 5.61,
           "tiempo_s_total": 5279.57,
+          "memoria_mb_min": null,
+          "memoria_mb_media": null,
+          "memoria_mb_max": null,
           "estados_csv": {
             "ok": 1390
           }
@@ -116,6 +122,9 @@
           "tiempo_s_media": 3.27,
           "tiempo_s_max": 4.92,
           "tiempo_s_total": 1213.87,
+          "memoria_mb_min": null,
+          "memoria_mb_media": null,
+          "memoria_mb_max": null,
           "estados_csv": {
             "ok": 371
           }
@@ -147,6 +156,9 @@
       "tiempo_s_media": 1.08,
       "tiempo_s_max": 2.06,
       "tiempo_s_total": 1900.54,
+      "memoria_mb_min": null,
+      "memoria_mb_media": null,
+      "memoria_mb_max": null,
       "frac_saturada_max": 0.0,
       "suma_bary_min": 1.0,
       "suma_bary_max": 1.0,
@@ -187,6 +199,9 @@
           "tiempo_s_media": 1.11,
           "tiempo_s_max": 2.06,
           "tiempo_s_total": 1543.43,
+          "memoria_mb_min": null,
+          "memoria_mb_media": null,
+          "memoria_mb_max": null,
           "estados_csv": {
             "ok": 1390
           }
@@ -226,6 +241,9 @@
           "tiempo_s_media": 0.96,
           "tiempo_s_max": 1.57,
           "tiempo_s_total": 357.11,
+          "memoria_mb_min": null,
+          "memoria_mb_media": null,
+          "memoria_mb_max": null,
           "estados_csv": {
             "ok": 371
           }

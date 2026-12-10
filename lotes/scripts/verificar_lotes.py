@@ -10,8 +10,8 @@ Comprueba, para cada lote y vista:
   * Que todos los PNG tengan la resolución esperada (224x224 o 64x64).
   * Que todos los NPY tengan shape (resolución, resolución), dtype float32 y
     suma 1.0 (la masa del baricentro).
-  * Estadísticas de iteraciones Sinkhorn, saturación, suma reportada y tiempo de
-    solver por par (`tiempo_s`, columna opcional).
+  * Estadísticas de iteraciones Sinkhorn, saturación, suma reportada, tiempo de
+    solver y memoria pico por par (`tiempo_s` y `memoria_mb`, columnas opcionales).
 
 Opcionalmente escribe:
   * `lotes/reporte_verificacion.json`  (siempre)
@@ -54,6 +54,7 @@ COLUMNAS_RESUMEN = [
     "lote", "resolucion", "vista", "pares", "png", "npy", "errores",
     "niter_min", "niter_max", "niter_media", "frac_saturada_max",
     "tiempo_s_min", "tiempo_s_media", "tiempo_s_max", "tiempo_s_total",
+    "memoria_mb_min", "memoria_mb_media", "memoria_mb_max",
     "suma_bary_min", "suma_bary_max", "bytes",
 ]
 
@@ -181,6 +182,13 @@ def analizar_vista(carpeta_lote: Path, vista: str, filas: list[dict],
     resumen["tiempo_s_max"] = max(tiempos) if tiempos else None
     resumen["tiempo_s_total"] = round(sum(tiempos), 2) if tiempos else None
 
+    # --- Memoria pico por par (columna opcional; vacía en las corridas históricas) ---
+    memorias = [float(f["memoria_mb"]) for f in filas
+                if f.get("memoria_mb") not in (None, "", "nan")]
+    resumen["memoria_mb_min"] = min(memorias) if memorias else None
+    resumen["memoria_mb_media"] = round(sum(memorias) / len(memorias), 2) if memorias else None
+    resumen["memoria_mb_max"] = max(memorias) if memorias else None
+
     # --- Controles de contenido del CSV ---
     estados: dict[str, int] = {}
     for fila in filas:
@@ -242,6 +250,8 @@ def analizar_lote(carpeta_lote: Path, manifiesto: dict | None,
     sumas = [float(f["suma_bary"]) for f in filas if f.get("suma_bary")]
     tiempos = [float(f["tiempo_s"]) for f in filas
                if f.get("tiempo_s") not in (None, "", "nan")]
+    memorias = [float(f["memoria_mb"]) for f in filas
+                if f.get("memoria_mb") not in (None, "", "nan")]
 
     errores = []
     for vista, datos in por_vista.items():
@@ -265,6 +275,9 @@ def analizar_lote(carpeta_lote: Path, manifiesto: dict | None,
         "tiempo_s_media": round(sum(tiempos) / len(tiempos), 2) if tiempos else None,
         "tiempo_s_max": max(tiempos) if tiempos else None,
         "tiempo_s_total": round(sum(tiempos), 2) if tiempos else None,
+        "memoria_mb_min": min(memorias) if memorias else None,
+        "memoria_mb_media": round(sum(memorias) / len(memorias), 2) if memorias else None,
+        "memoria_mb_max": max(memorias) if memorias else None,
         "frac_saturada_max": max(frac),
         "suma_bary_min": min(sumas),
         "suma_bary_max": max(sumas),
@@ -296,6 +309,9 @@ def escribir_resumen(reporte: dict) -> None:
                     "tiempo_s_media": d["tiempo_s_media"],
                     "tiempo_s_max": d["tiempo_s_max"],
                     "tiempo_s_total": d["tiempo_s_total"],
+                    "memoria_mb_min": d["memoria_mb_min"],
+                    "memoria_mb_media": d["memoria_mb_media"],
+                    "memoria_mb_max": d["memoria_mb_max"],
                     "suma_bary_min": lote["suma_bary_min"],
                     "suma_bary_max": lote["suma_bary_max"],
                     "bytes": d["bytes"],

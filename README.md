@@ -180,7 +180,10 @@ misma configuración 8a/8b; solo cambia la resolución de las distribuciones de 
 Todas las filas de ambos registros están en `estado = ok` y todos los NPY suman 1,0.
 El tiempo de solver por par quedó registrado en la columna `tiempo_s`: 3,69 s de media
 en 224 px (108,2 min en total) y 1,08 s en 64 px (31,7 min), medido solo alrededor del
-baricentro. Guía completa, formatos y verificación: [`lotes/README.md`](lotes/README.md).
+baricentro. La columna `memoria_mb` (pico por baricentro) está declarada pero vacía en
+estos lotes porque la corrida original no la registró; los generadores ya la guardan en
+las corridas nuevas. Guía completa, formatos y verificación:
+[`lotes/README.md`](lotes/README.md).
 
 ---
 

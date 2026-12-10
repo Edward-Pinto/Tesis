@@ -63,7 +63,7 @@ lotes/
 |:---|:---|:---|
 | `imagenes/<pair_id>.png` | PNG RGB | Imagen sintética postprocesada (masa → intensidad con escala `suma_pre` + CLAHE). |
 | `baricentros_npy/<pair_id>.npy` | NumPy `float32` | Distribución de masa del baricentro de Wasserstein. Shape `(224, 224)` o `(64, 64)`; suma exacta `1.0`. |
-| `estado_shards.csv` | CSV | Registro global: `pair_id`, vista, clase, nivel N, shard, rutas, `reg`, CLAHE, pesos, masa de entrada, `tiempo_s`, `niter`, `suma_bary`, saturación, estado y fecha. |
+| `estado_shards.csv` | CSV | Registro global: `pair_id`, vista, clase, nivel N, shard, rutas, `reg`, CLAHE, pesos, masa de entrada, `tiempo_s`, `memoria_mb`, `niter`, `suma_bary`, saturación, estado y fecha. |
 | `registro_shard.csv` | CSV | Subconjunto del registro global correspondiente al shard. |
 | `registro_shard.json` | JSON | Parámetros completos de la corrida y lista de pares (`pair_id`, `img_a`, `img_b`). |
 
@@ -120,7 +120,8 @@ generación.
 El verificador recorre ambos lotes y comprueba: correspondencia 1:1 entre el registro y
 los archivos, ausencia de faltantes/sobrantes, resolución de los PNG, `shape`/`dtype`/suma
 de los NPY, estados `ok` y, opcionalmente, los SHA-256. Además agrega las estadísticas de
-tiempo de solver (`tiempo_s`) por vista en `resumen_lotes.csv` y en el reporte.
+tiempo de solver (`tiempo_s`) y de memoria pico (`memoria_mb`) por vista en
+`resumen_lotes.csv` y en el reporte.
 
 ```bash
 # Desde la raíz del repositorio
@@ -178,6 +179,24 @@ decimales; de allí se incorporó a los dos registros. Los generadores ya escrib
 `tiempo_s` directamente, de modo que una corrida nueva lo guarda sin pasos extra.
 Los agregados se recalculan con el verificador en `resumen_lotes.csv` y
 `reporte_verificacion.json`.
+
+### Memoria de generación
+
+`memoria_mb` es la memoria pico atribuida a **cada baricentro**, medida dentro de
+`medir_y_generar_barycenter()`:
+
+- **GPU**: `torch.cuda.max_memory_allocated()` con `reset_peak_memory_stats()` antes de
+  la llamada a POT, es decir, el pico de memoria GPU asignada por ese cálculo (no el
+  acumulado del proceso).
+- **CPU**: diferencia de RSS del proceso (`psutil`) antes/después del solver, que es más
+  ruidosa y puede resultar negativa.
+
+**En esta entrega la columna existe pero está vacía**: los generadores medían la memoria
+y luego la descartaban, y a diferencia del tiempo nunca se escribió en el log, así que no
+hay forma de reconstruirla. Las corridas nuevas la guardan por par (`memoria_mb`, dos
+decimales) y el generador agrega `memoria_mb_media`/`memoria_mb_max` a
+`registro_shard.json`; el verificador la resume en `resumen_lotes.csv` y en el reporte en
+cuanto encuentre valores. El log de cada par también la imprime (`3.92s 812MB 349 it`).
 
 ---
 

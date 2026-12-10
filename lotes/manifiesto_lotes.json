@@ -67,7 +67,8 @@
     },
     "registro_global": "lotes/<lote>/estado_shards.csv",
     "nota_rutas_csv": "Las columnas archivo_imagen y archivo_npy conservan las rutas originales data/processed/<lote>/...; en esta entrega el contenido está archivado bajo lotes/<lote>/... y el nombre de archivo coincide exactamente.",
-    "columna_tiempo": "tiempo_s: segundos de solver por par (cronómetro solo alrededor del baricentro, sin carga de datos, posproceso ni guardado). En las corridas originales se recuperó de los logs; los generadores ya la escriben directamente."
+    "columna_tiempo": "tiempo_s: segundos de solver por par (cronómetro solo alrededor del baricentro, sin carga de datos, posproceso ni guardado). En las corridas originales se recuperó de los logs; los generadores ya la escriben directamente.",
+    "columna_memoria": "memoria_mb: memoria pico del cálculo del baricentro, en MB. En GPU es torch.cuda.max_memory_allocated() con reset_peak_memory_stats() antes de la llamada a POT; en CPU es la diferencia de RSS del proceso. Vacía en esta entrega: no se registró en la corrida original. Las corridas nuevas la escriben por par."
   },
   "lotes": [
     {
@@ -229,7 +230,8 @@
       "NPY float32 con shape (resolución, resolución) y suma 1.0",
       "todas las filas del registro en estado ok",
       "SHA-256 de todos los archivos de la entrega",
-      "estadísticas de tiempo de solver por par (tiempo_s) y su total por vista"
+      "estadísticas de tiempo de solver por par (tiempo_s) y su total por vista",
+      "columna memoria_mb declarada (vacía en esta entrega) y agregados opcionales en el verificador"
     ]
   },
   "mediciones_tiempo": {
@@ -286,5 +288,14 @@
         }
       }
     }
+  },
+  "mediciones_memoria": {
+    "columna": "memoria_mb",
+    "unidad": "MB",
+    "alcance": "Solo el cálculo del baricentro: pico de GPU asignada por ese cálculo (no el acumulado del proceso) o delta de RSS en CPU. No incluye carga de datos, posproceso, CLAHE ni guardado de PNG/NPY.",
+    "disponible_en_entrega": false,
+    "motivo_no_disponible": "Los generadores recibían la memoria pero la descartaban, y a diferencia de tiempo_s nunca se imprimió en el log de corrida; no es reconstruible a partir de los archivos entregados.",
+    "precision": "2 decimales (redondeo al escribir la fila)",
+    "nota": "Los dos generadores ya guardan memoria_mb en estado_shards.csv y registro_shard.csv, agregan memoria_mb_media/memoria_mb_max a registro_shard.json e imprimen la memoria en el log por par. El verificador agrega memoria_mb_min/media/max a resumen_lotes.csv y al reporte cuando la columna tiene valores."
   }
 }

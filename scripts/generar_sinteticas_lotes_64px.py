@@ -98,7 +98,7 @@ COLUMNAS_MANIFIESTO = [
 COLUMNAS_ESTADO = [
     "pair_id", "vista", "clase", "nivel_n", "shard",
     "archivo_imagen", "archivo_npy", "reg", "clahe_clip", "clahe_grid",
-    "pesos", "suma_pre_grupo", "tiempo_s", "niter", "suma_bary", "frac_saturada",
+    "pesos", "suma_pre_grupo", "tiempo_s", "memoria_mb", "niter", "suma_bary", "frac_saturada",
     "estado", "error", "fecha",
 ]
 
@@ -280,15 +280,16 @@ def main(argv=None):
                     "pesos": f"{pesos[0]:.6f};{pesos[1]:.6f}",
                     "suma_pre_grupo": round(suma_pre_g, 6),
                     "tiempo_s": round(tiempo, 4),
+                    "memoria_mb": round(memoria, 2),
                     "niter": niter,
                     "suma_bary": round(float(p.sum()), 9),
                     "frac_saturada": round(frac_sat, 6),
                     "estado": "ok", "error": ""}
             print(f"  {pair_id} | {fila_man['clase'][:12]:12s} | {tiempo:.2f}s "
-                  f"{niter} it | nitidez {varianza_laplaciano_u8(u8):.1f} | {u8.shape}")
+                  f"{memoria:.0f}MB {niter} it | nitidez {varianza_laplaciano_u8(u8):.1f} | {u8.shape}")
         except Exception as e:
             fila = {**base, "pesos": "", "suma_pre_grupo": np.nan, "tiempo_s": np.nan,
-                    "niter": np.nan,
+                    "memoria_mb": np.nan, "niter": np.nan,
                     "suma_bary": np.nan, "frac_saturada": np.nan,
                     "estado": "error", "error": repr(e)}
             print(f"  {pair_id} | ERROR: {e!r}")
@@ -308,6 +309,8 @@ def main(argv=None):
         por_clase={k: int(v) for k, v in ok["clase"].value_counts().items()},
         niter_medio=float(ok["niter"].mean()) if len(ok) else None,
         frac_saturada_media=float(ok["frac_saturada"].mean()) if len(ok) else None,
+        memoria_mb_media=float(ok["memoria_mb"].mean()) if len(ok) else None,
+        memoria_mb_max=float(ok["memoria_mb"].max()) if len(ok) else None,
         tamano_png_bytes=int(sum(p.stat().st_size for p in dir_png.glob("*.png"))),
     )
     meta = dict(
