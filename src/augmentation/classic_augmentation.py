@@ -8,10 +8,14 @@ parámetros de cada imagen) y un config.json.
 
 Dos modos:
 
-  ros        Fuente = radiografías DICOM reales de la clase objetivo (por defecto
-             'Lung Opacity'). Solo se usan imágenes del split de ENTRENAMIENTO
-             (particion == 'train' y val_reservada == False) leídas de
-             data/processed/particion.csv: no hay forma de que entre el test.
+  ros        Fuente = radiografías REALES (PNG ya preprocesados, --png-dir) de las
+             clases indicadas en --clases (por defecto TODAS: Normal, No Lung Opacity
+             / Not Normal y Lung Opacity). Cada copia aumentada conserva la clase de
+             su radiografía de origen, así la "huella" del aumento clásico aparece en
+             las tres clases y no sirve de atajo para predecir neumonía.
+             Solo se usan imágenes del split de ENTRENAMIENTO (particion == 'train' y
+             val_reservada == False) leídas de data/processed/particion.csv: no hay
+             forma de que entre el test.
 
   combinado  Fuente = PNG de baricentros ya generados (lotes/lotes_v4/...). Se les
              aplican las mismas transformaciones clásicas. Es la configuración
@@ -27,10 +31,11 @@ Transformaciones (alineadas con el anteproyecto):
 
 Ejemplos:
   python src/augmentation/classic_augmentation.py --modo ros \
-      --dicom-dir D:/chesis/rsna-pneumonia-detection-challenge/stage_2_train_images \
+      --png-dir data/modelo/reales_224 \
       --particion data/processed/particion.csv \
-      --igualar-con lotes/lotes_v4 \
-      --salida data/modelo/aumentadas_ros
+      --salida data/modelo/aumentadas_ros          # 1 copia por radiografía real de train
+  # menos copias:  --n 5000   (se reparten al azar, en proporción a las clases)
+  # solo una clase: --clases "Lung Opacity"
 
   python src/augmentation/classic_augmentation.py --modo combinado \
       --entrada-png lotes/lotes_v4 \
@@ -154,6 +159,21 @@ def ids_train_clase(particion_csv: Path, clase: str) -> list:
     return sorted(sel["patientId"].astype(str))
 
 
+def train_clases(particion_csv: Path, clases) -> dict:
+    """{patientId: clase} de TRAIN real (sin la reserva de validación) para las clases pedidas.
+    clases = ['todas'] -> las tres clases."""
+    df = pd.read_csv(particion_csv, dtype={"patientId": str})
+    val = df["val_reservada"].astype(str).str.lower().eq("true")
+    sel = df[(df["particion"] == "train") & (~val)]
+    if not any(str(c).lower() == "todas" for c in clases):
+        desconocidas = set(clases) - set(df["class"].unique())
+        if desconocidas:
+            raise SystemExit(f"Clases que no existen en {particion_csv}: {sorted(desconocidas)}. "
+                             f"Disponibles: {sorted(df['class'].unique())}")
+        sel = sel[sel["class"].isin(clases)]
+    return dict(zip(sel["patientId"].astype(str), sel["class"]))
+
+
 def indexar_pngs(directorio: Path) -> dict:
     """{patientId: ruta} de todos los PNG bajo `directorio` (busca en subcarpetas,
     p. ej. AP/ y PA/ si ya los organizaste por viewposition)."""
@@ -201,11 +221,14 @@ def main():
     ap.add_argument("--semilla", type=int, default=SEMILLA)
     # modo ros
     ap.add_argument("--png-dir", type=Path,
-                    help="(ros) carpeta con las radiografías reales YA en PNG, nombradas <patientId>.png "
-                         "(salida de convertir_dicom_a_png.py; se busca también en subcarpetas)")
+                    help="(ros) carpeta con las radiografías reales YA preprocesadas en PNG, nombradas "
+                         "<patientId>.png (p. ej. data/modelo/reales_224, salida de exportar_reales.py); "
+                         "se busca también en subcarpetas")
     ap.add_argument("--dicom-dir", type=Path, help="(ros) alternativa: DICOM originales (si no hay PNG)")
     ap.add_argument("--particion", type=Path, default=Path("data/processed/particion.csv"))
-    ap.add_argument("--clase", default=CLASE_OBJETIVO, help="(ros) nombre de la clase a aumentar")
+    ap.add_argument("--clases", nargs="+", default=["todas"],
+                    help="(ros) clases a aumentar: 'todas' (por defecto) o nombres exactos, "
+                         "p. ej. --clases \"Lung Opacity\"")
     ap.add_argument("--tamano", type=int, default=TAMANO,
                     help="Tamaño final (224 por defecto). En 'combinado' reescala los baricentros si "
                          "vienen a otra resolución (p. ej. lotes_v4_64px)")
@@ -216,7 +239,7 @@ def main():
     ap.add_argument("--entrada-png", type=Path, nargs="+",
                     help="(combinado) uno o más directorios con los PNG de Wasserstein, p. ej. lotes/lotes_v4")
     ap.add_argument("--por-imagen", type=int, default=1,
-                    help="(combinado) variantes por baricentro cuando --n no se da")
+                    help="Copias aumentadas por imagen de origen cuando --n no se da (def. 1)")
     # transformaciones
     d = Parametros()
     ap.add_argument("--rot-max", type=float, default=d.rot_max)
@@ -235,9 +258,10 @@ def main():
     if a.modo == "ros":
         if not a.png_dir and not a.dicom_dir:
             raise SystemExit("En modo ros indica --png-dir (PNG ya convertidos) o --dicom-dir")
-        ids = ids_train_clase(a.particion, a.clase)
+        clase_de = train_clases(a.particion, a.clases)
+        ids = sorted(clase_de)
         if not ids:
-            raise SystemExit("No hay imágenes de esa clase en train (revisa --particion y --clase)")
+            raise SystemExit("No hay imágenes de esas clases en train (revisa --particion y --clases)")
         if a.png_dir:
             idx = indexar_pngs(a.png_dir)
             faltan = [i for i in ids if i not in idx]
@@ -248,6 +272,7 @@ def main():
             if not ids:
                 raise SystemExit(f"Ningún PNG de {a.png_dir} coincide con los patientId de train")
         fuentes = ids
+        print("Fuentes por clase:", dict(pd.Series([clase_de[i] for i in ids]).value_counts()))
 
         def cargar(pid):
             if a.png_dir:
@@ -288,7 +313,7 @@ def main():
     elif a.igualar_con is not None:
         n = len(listar_pngs(a.igualar_con))
     else:
-        n = len(fuentes) * (a.por_imagen if a.modo == "combinado" else 1)
+        n = len(fuentes) * a.por_imagen
     if n <= 0:
         raise SystemExit("n debe ser > 0")
     print(f"Modo {a.modo} | fuentes: {len(fuentes)} | a generar: {n}")
@@ -297,19 +322,24 @@ def main():
     dir_img = a.salida / "imagenes"
     dir_img.mkdir(parents=True, exist_ok=True)
     cache, orden, filas = {}, [], []
+    usar_cache = n > len(fuentes)           # si cada fuente se usa una sola vez no hace falta guardarla
     for k in range(n):
         if not orden:                       # ciclos barajados: uso parejo de cada fuente
             orden = list(range(len(fuentes)))
             rng.shuffle(orden)
         j = orden.pop()
         clave = fuentes[j]
-        if clave not in cache:
-            cache[clave] = cargar(clave)
-        aug, params = aumentar(cache[clave], rng, p)
+        if usar_cache and clave in cache:
+            img0 = cache[clave]
+        else:
+            img0 = cargar(clave)
+            if usar_cache:
+                cache[clave] = img0
+        aug, params = aumentar(img0, rng, p)
         nombre = f"aug_{k:05d}_{ids[j]}.png"
         cv2.imwrite(str(dir_img / nombre), aug)
         filas.append({"archivo": nombre, "origen": ids[j],
-                      "clase": a.clase if a.modo == "ros" else CLASE_OBJETIVO, **params})
+                      "clase": clase_de[ids[j]] if a.modo == "ros" else CLASE_OBJETIVO, **params})
         if (k + 1) % 250 == 0 or k + 1 == n:
             print(f"  {k + 1}/{n}")
 
@@ -321,7 +351,9 @@ def main():
     config = {"modo": a.modo, "n": n, "n_fuentes": len(fuentes), "semilla": a.semilla,
               "tamano": a.tamano,
               "entrada_png": [str(x) for x in a.entrada_png] if a.entrada_png else None,
-              "ecualizar": ecualizar, "clase": a.clase,
+              "ecualizar": ecualizar,
+              "clases": a.clases if a.modo == "ros" else [CLASE_OBJETIVO],
+              "png_dir": str(a.png_dir) if a.png_dir else None,
               "particion": str(a.particion) if a.modo == "ros" else None,
               "parametros": asdict(p)}
     (a.salida / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False), encoding="utf-8")

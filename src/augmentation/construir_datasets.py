@@ -4,13 +4,17 @@ Arma la "carpeta de augmentation para el modelo": los manifiestos CSV de las
 cuatro versiones del conjunto de entrenamiento del anteproyecto, más la
 validación y el test, que son FIJOS y solo contienen imágenes reales.
 
-  base         originales de train                         (sin aumento)
-  tradicional  base + N imágenes de la rama tradicional    (ROS clásico)
-  baricentro   base + N baricentros de Wasserstein
-  combinado    base + N baricentros con transformaciones clásicas
+  base         radiografías reales de train                (sin aumento)
+  tradicional  base + copias con aumento clásico de las reales de las 3 clases
+  baricentro   base + baricentros de Wasserstein           (sin aumento clásico)
+  combinado    tradicional + baricentros con aumento clásico
 
-Las tres versiones aumentadas suman EXACTAMENTE el mismo N de imágenes sintéticas
-(mismo presupuesto), para que la comparación sea justa.
+Diseño factorial: dos factores (¿se agregan baricentros? ¿se aplica aumento clásico?).
+El aumento clásico se aplica a TODO lo que entra en la versión (reales de las tres clases
+y baricentros), de modo que su huella no delata la clase por sí sola. `combinado` contiene
+exactamente a `tradicional` más los baricentros aumentados, así la diferencia entre ambas
+aísla el aporte de Wasserstein. Cantidades: --n-reales (copias de reales) y --n-bar
+(baricentros); por defecto, todo lo disponible. Los conteos quedan en resumen.json.
 
 Además verifica que NINGUNA imagen sintética provenga de una radiografía de test
 ni de la reserva de validación (fuga de datos). Si encuentra una, aborta.
@@ -72,8 +76,10 @@ def main():
     ap.add_argument("--ros", type=Path, default=Path("data/modelo/aumentadas_ros"))
     ap.add_argument("--combinado", type=Path, default=Path("data/modelo/aumentadas_combinado"))
     ap.add_argument("--salida", type=Path, default=Path("data/modelo/manifiestos"))
-    ap.add_argument("--n", type=int, default=None,
-                    help="N sintéticas por versión. Por defecto, el mínimo disponible entre las versiones presentes")
+    ap.add_argument("--n-reales", type=int, default=None,
+                    help="Copias aumentadas de reales a usar (def.: todas las de --ros)")
+    ap.add_argument("--n-bar", type=int, default=None,
+                    help="Baricentros a usar, tanto sin aumento como aumentados (def.: todos los disponibles)")
     ap.add_argument("--semilla", type=int, default=42)
     ap.add_argument("--permitir-faltantes", action="store_true",
                     help="Descarta reales cuyo PNG no existe (solo para pruebas)")
@@ -141,42 +147,63 @@ def main():
     else:
         print(f"AVISO: no hay baricentros en {a.baricentros}")
 
-    # ---- tradicional (ROS) y combinado ----------------------------------------
-    for nombre, directorio in (("tradicional", a.ros), ("combinado", a.combinado)):
+    # ---- copias aumentadas: de reales (ros) y de baricentros (combinado) ------------
+    aug = {}
+    for nombre, directorio in (("aug_real", a.ros), ("aug_baricentro", a.combinado)):
         man = directorio / "manifiesto.csv"
         if not man.exists():
-            print(f"AVISO: no existe {man}; versión '{nombre}' omitida")
+            print(f"AVISO: no existe {man}; se omite '{nombre}'")
             continue
         m = pd.read_csv(man)
         for o in m["origen"].astype(str):
-            if nombre == "tradicional":
+            if nombre == "aug_real":
                 if o not in permitidos_train:
-                    raise SystemExit(f"FUGA en tradicional: la fuente {o} no está en train")
+                    raise SystemExit(f"FUGA en aug_real: la fuente {o} no está en train (sin la reserva de val)")
             else:
-                verificar_par(o, "combinado")
-        sinteticas[nombre] = pd.DataFrame({
+                verificar_par(o, "aug_baricentro")
+        aug[nombre] = pd.DataFrame({
             "ruta": [rel(directorio / "imagenes" / f, raiz) for f in m["archivo"]],
             "id": m["archivo"].str.replace(".png", "", regex=False),
             "clase": m["clase"] if "clase" in m else "Lung Opacity",
             "origen": nombre, "particion": "train"})
 
+    rng = random.Random(a.semilla)
+
+    def muestrear(df, n, etiqueta):
+        if n is None or n == len(df):
+            return df
+        if n > len(df):
+            raise SystemExit(f"'{etiqueta}' tiene {len(df)} imágenes y se piden {n}")
+        return df.iloc[sorted(rng.sample(range(len(df)), n))].reset_index(drop=True)
+
+    # mismos baricentros (mismos índices) en la versión sin aumento y en la aumentada
+    if a.n_bar is not None:
+        if "baricentro" in sinteticas:
+            sinteticas["baricentro"] = muestrear(sinteticas["baricentro"], a.n_bar, "baricentro")
+        if "aug_baricentro" in aug:
+            aug["aug_baricentro"] = muestrear(aug["aug_baricentro"], a.n_bar, "aug_baricentro")
+    if "aug_real" in aug:
+        aug["aug_real"] = muestrear(aug["aug_real"], a.n_reales, "aug_real")
+
+    # versiones finales
+    if "aug_real" in aug:
+        sinteticas["tradicional"] = aug["aug_real"]
+    if "aug_baricentro" in aug:
+        if "aug_real" in aug:
+            sinteticas["combinado"] = pd.concat([aug["aug_real"], aug["aug_baricentro"]], ignore_index=True)
+        else:
+            print("AVISO: no hay reales aumentadas (--ros); 'combinado' solo tendrá baricentros aumentados")
+            sinteticas["combinado"] = aug["aug_baricentro"]
     if not sinteticas:
         raise SystemExit("No hay ninguna versión sintética disponible")
-
-    # ---- mismo N en las tres versiones ----------------------------------------
-    n = a.n if a.n else min(len(v) for v in sinteticas.values())
-    rng = random.Random(a.semilla)
-    for nombre, df in list(sinteticas.items()):
-        if len(df) < n:
-            raise SystemExit(f"'{nombre}' tiene {len(df)} imágenes y se piden {n}")
-        if len(df) > n:
-            idx = sorted(rng.sample(range(len(df)), n))
-            sinteticas[nombre] = df.iloc[idx].reset_index(drop=True)
+    n_info = {"aug_real": len(aug.get("aug_real", [])),
+              "baricentro": len(sinteticas.get("baricentro", [])),
+              "aug_baricentro": len(aug.get("aug_baricentro", []))}
 
     # ---- escribir ---------------------------------------------------------------
     a.salida.mkdir(parents=True, exist_ok=True)
     cols = ["ruta", "id", "clase", "origen", "particion"]
-    resumen = {"n_sinteticas_por_version": n, "semilla": a.semilla}
+    resumen = {"imagenes_agregadas": n_info, "semilla": a.semilla}
     base = reales["train"]
     base[cols].to_csv(a.salida / "base_train.csv", index=False)
     resumen["base_train"] = base["clase"].value_counts().to_dict()
@@ -190,7 +217,7 @@ def main():
     resumen["test"] = reales["test"]["clase"].value_counts().to_dict()
     (a.salida / "resumen.json").write_text(json.dumps(resumen, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"\nManifiestos en {a.salida}  (N sintéticas por versión = {n})")
+    print(f"\nManifiestos en {a.salida}  (imágenes agregadas a base: {n_info})")
     for k, v in resumen.items():
         if isinstance(v, dict):
             print(f"  {k}: {v}")
