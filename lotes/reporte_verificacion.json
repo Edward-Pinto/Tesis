@@ -1,0 +1,213 @@
+{
+  "generado": "2026-12-10T01:56:17+00:00",
+  "lotes_dir": "lotes",
+  "profundo": true,
+  "total_pares": 3522,
+  "total_bytes": 426007736,
+  "total_errores": 0,
+  "ok": true,
+  "checksums": {
+    "archivo": "checksums_sha256.csv",
+    "archivos": 7061,
+    "verificados": true,
+    "problemas": []
+  },
+  "lotes": [
+    {
+      "carpeta": "lotes_v4",
+      "resolucion": 224,
+      "pares_csv": 1761,
+      "clase": [
+        "Lung Opacity"
+      ],
+      "niveles_n": [
+        500,
+        1000,
+        3577
+      ],
+      "estados_csv": {
+        "ok": 1761
+      },
+      "fecha_min": "2026-12-09T11:56:13",
+      "fecha_max": "2026-12-09T13:49:17",
+      "niter_min": 109,
+      "niter_max": 499,
+      "niter_media": 328.0,
+      "frac_saturada_max": 0.001016,
+      "suma_bary_min": 1.0,
+      "suma_bary_max": 1.0,
+      "bytes": 391970329,
+      "por_vista": {
+        "AP": {
+          "vista": "AP",
+          "pares_csv": 1390,
+          "png": 1390,
+          "npy": 1390,
+          "faltantes_png": [],
+          "faltantes_npy": [],
+          "sobrantes_png": [],
+          "sobrantes_npy": [],
+          "resoluciones_png": [
+            [
+              224,
+              224
+            ]
+          ],
+          "shapes_npy": [
+            [
+              224,
+              224
+            ]
+          ],
+          "dtypes_npy": [
+            "float32"
+          ],
+          "suma_min": 0.9999999995492146,
+          "suma_max": 1.0000000004843321,
+          "shards": [
+            "shard_0001"
+          ],
+          "bytes": 308837586,
+          "errores": [],
+          "estados_csv": {
+            "ok": 1390
+          }
+        },
+        "PA": {
+          "vista": "PA",
+          "pares_csv": 371,
+          "png": 371,
+          "npy": 371,
+          "faltantes_png": [],
+          "faltantes_npy": [],
+          "sobrantes_png": [],
+          "sobrantes_npy": [],
+          "resoluciones_png": [
+            [
+              224,
+              224
+            ]
+          ],
+          "shapes_npy": [
+            [
+              224,
+              224
+            ]
+          ],
+          "dtypes_npy": [
+            "float32"
+          ],
+          "suma_min": 0.9999999995149977,
+          "suma_max": 1.000000000449425,
+          "shards": [
+            "shard_0001"
+          ],
+          "bytes": 83132743,
+          "errores": [],
+          "estados_csv": {
+            "ok": 371
+          }
+        }
+      },
+      "errores": []
+    },
+    {
+      "carpeta": "lotes_v4_64px",
+      "resolucion": 64,
+      "pares_csv": 1761,
+      "clase": [
+        "Lung Opacity"
+      ],
+      "niveles_n": [
+        500,
+        1000,
+        3577
+      ],
+      "estados_csv": {
+        "ok": 1761
+      },
+      "fecha_min": "2026-12-09T19:26:37",
+      "fecha_max": "2026-12-09T19:59:28",
+      "niter_min": 109,
+      "niter_max": 499,
+      "niter_media": 333.1,
+      "frac_saturada_max": 0.0,
+      "suma_bary_min": 1.0,
+      "suma_bary_max": 1.0,
+      "bytes": 34037407,
+      "por_vista": {
+        "AP": {
+          "vista": "AP",
+          "pares_csv": 1390,
+          "png": 1390,
+          "npy": 1390,
+          "faltantes_png": [],
+          "faltantes_npy": [],
+          "sobrantes_png": [],
+          "sobrantes_npy": [],
+          "resoluciones_png": [
+            [
+              64,
+              64
+            ]
+          ],
+          "shapes_npy": [
+            [
+              64,
+              64
+            ]
+          ],
+          "dtypes_npy": [
+            "float32"
+          ],
+          "suma_min": 0.9999999984734131,
+          "suma_max": 1.0000000015203803,
+          "shards": [
+            "shard_0001"
+          ],
+          "bytes": 26802495,
+          "errores": [],
+          "estados_csv": {
+            "ok": 1390
+          }
+        },
+        "PA": {
+          "vista": "PA",
+          "pares_csv": 371,
+          "png": 371,
+          "npy": 371,
+          "faltantes_png": [],
+          "faltantes_npy": [],
+          "sobrantes_png": [],
+          "sobrantes_npy": [],
+          "resoluciones_png": [
+            [
+              64,
+              64
+            ]
+          ],
+          "shapes_npy": [
+            [
+              64,
+              64
+            ]
+          ],
+          "dtypes_npy": [
+            "float32"
+          ],
+          "suma_min": 0.9999999986632702,
+          "suma_max": 1.0000000019256277,
+          "shards": [
+            "shard_0001"
+          ],
+          "bytes": 7234912,
+          "errores": [],
+          "estados_csv": {
+            "ok": 371
+          }
+        }
+      },
+      "errores": []
+    }
+  ]
+}

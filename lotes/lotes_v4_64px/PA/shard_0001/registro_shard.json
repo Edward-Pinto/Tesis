@@ -1,0 +1,1926 @@
+{
+  "fecha": "2026-12-09T19:59:29",
+  "resolucion": 64,
+  "parametros": {
+    "vista": "PA",
+    "cfg": {
+      "reg": 0.003,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "escala_salida": "suma_pre",
+      "clahe_clip": 0.5,
+      "clahe_grid": 4
+    },
+    "paso7": {
+      "entrada": "data\\processed\\Final_preprocessed_64px\\step_6\\PA\\datos",
+      "salida": "data\\processed\\Final_preprocessed_64px\\step_7\\invertida\\PA",
+      "extension": "npy",
+      "variante": "invertida",
+      "gamma": 0.7,
+      "eps": 0.001,
+      "mascara": "elipse",
+      "cy": 0.5,
+      "cx": 0.5,
+      "ry": 0.46,
+      "rx": 0.42,
+      "suavidad": 0.08,
+      "dtype": "float32",
+      "invertida": true,
+      "semilla": 42,
+      "n_muestras": 30
+    },
+    "reg": 0.003,
+    "metodo": "sinkhorn",
+    "variante_bary": "debiased",
+    "escala_salida": "suma_pre",
+    "clahe": [
+      0.5,
+      4
+    ],
+    "num_iter_max": 200000,
+    "stop_thr": 0.0001,
+    "semilla_pares": 42,
+    "backends": "gpu",
+    "manifiesto": "E:\\Tesis\\data\\processed\\manifiesto_pares_v4.csv",
+    "salida": "data\\processed\\lotes_v4_64px"
+  },
+  "pares": [
+    {
+      "pair_id": "V4_N0500_LO_PA_E60mas_0012",
+      "img_a": "4007ffd5-5e8e-403d-8755-72ecaa2fce43",
+      "img_b": "b532569f-be57-44a1-8452-83aa0bf278d1"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E60mas_0024",
+      "img_a": "3c2270fa-2323-48c2-a341-1ea0d84d7cee",
+      "img_b": "7eb0abcb-860e-4745-b311-28657770c038"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0007",
+      "img_a": "3de892b0-7adf-40c4-9fec-db8a7e5bb5d6",
+      "img_b": "a93def1b-0944-4a6d-b49a-cfff8dca694b"
+    },
+    {
+      "pair_id": "V4_N0500_LO_PA_E40_59_0027",
+      "img_a": "5871bd61-108b-4c53-bc24-c20522d56061",
+      "img_b": "af83a7a6-dfe2-4419-a4fa-a0090858f8bd"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E60mas_0009",
+      "img_a": "639b858a-eaf2-4605-9a90-25a07876421e",
+      "img_b": "bd017f59-fd9d-4eb5-8805-58ffb96550df"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0088",
+      "img_a": "3f283405-31fa-4865-acbc-0be1e297546d",
+      "img_b": "43605721-d0e0-4d58-b212-b05a295b21be"
+    },
+    {
+      "pair_id": "V4_N0500_LO_PA_E40_59_0159",
+      "img_a": "366b30d6-2c8b-4985-978b-b8cde00f4377",
+      "img_b": "b358a4f5-330d-43fa-a26d-4a80e7d5b410"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E40_59_0037",
+      "img_a": "7dc823e0-f7c6-42b3-8035-553aeda2a2e5",
+      "img_b": "b13e0bd3-f990-4d48-8eae-f841a45af664"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0063",
+      "img_a": "06cf339f-a71a-4177-b950-ae1fdd5f4762",
+      "img_b": "fe71c437-e46b-406c-8870-3b2298fc7d3a"
+    },
+    {
+      "pair_id": "V4_N0500_LO_PA_E60mas_0040",
+      "img_a": "578e3b58-53cf-44e8-9d2e-81bd47ec7edc",
+      "img_b": "b750080e-5e58-4c49-94dc-8db8d20d4489"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E60mas_0092",
+      "img_a": "35061124-9245-4434-b165-b89aef28bb75",
+      "img_b": "a9023293-e3bb-4516-9769-d3c5b9565e61"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0026",
+      "img_a": "b33610c9-a152-47f8-8ee5-4f81dce62938",
+      "img_b": "bad209bb-8814-4a94-9e27-4370052e3b85"
+    },
+    {
+      "pair_id": "V4_N0500_LO_PA_E40_59_0005",
+      "img_a": "01dc817c-3cfa-49fe-8662-518edc30652a",
+      "img_b": "9c363f6d-ca24-41da-ac87-52bd65884df0"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E60mas_0071",
+      "img_a": "0965f1e9-2905-40ef-8612-4984e2c7e9ea",
+      "img_b": "78886571-4987-4ea8-aabd-67e3ccb483bf"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0110",
+      "img_a": "0620afa3-b2ea-442e-9e4f-c854086ca763",
+      "img_b": "0c523b07-6025-4d80-9de3-f435fd92002a"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E20_39_0048",
+      "img_a": "1be56c93-6607-4b08-b73a-dfe4ca81f7b1",
+      "img_b": "f9651c64-a88f-46fd-9ca1-63a55f50873c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0053",
+      "img_a": "0cc09b0a-1afc-4492-929e-ac53f15286b6",
+      "img_b": "d99282ee-dc00-40d4-bb8d-5f8dba263a05"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E20_39_0044",
+      "img_a": "018951e6-9fb3-4e92-8ce7-e3a018daf93f",
+      "img_b": "e06b4382-9140-4fff-817b-47026d28a98d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0142",
+      "img_a": "c2974ad2-07ba-4353-9172-1375acd88d9a",
+      "img_b": "e77e8d88-11e5-4d15-8dfb-abcd5c09c9f0"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E40_59_0043",
+      "img_a": "3d7fb4b4-5e62-4591-aa4d-cbbc1ca3ffb7",
+      "img_b": "e6295ee0-bb33-49e3-9376-8b78f5a3fc52"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0079",
+      "img_a": "0d9f8e9e-3a29-472a-8a96-7c792d6f3edf",
+      "img_b": "3352dd2e-717c-4a5a-ad4b-81315818b351"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E40_59_0084",
+      "img_a": "0c8199bc-2634-4196-b81b-4732adac9926",
+      "img_b": "6df264b0-ab7f-471c-b371-7c4018fb43a4"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0062",
+      "img_a": "3d259836-0ac3-4608-8384-ea7b8473709d",
+      "img_b": "d5e9a92d-fb2f-416b-8731-4f7435d6c9c5"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E20_39_0103",
+      "img_a": "a6b07082-0fb9-48a6-8c53-2c40ea901b62",
+      "img_b": "e51ae9d8-2e5b-40a1-89fd-06b60fd64355"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0064",
+      "img_a": "3a0fb504-c7fe-4f7e-9bf1-98560c74614d",
+      "img_b": "b134ec86-1a70-49fa-89cc-b43686c73d0f"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E20_39_0067",
+      "img_a": "4637f5df-19c7-406d-829a-aafa747821ec",
+      "img_b": "80a57687-c167-429b-84b5-3ed038c18e38"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0038",
+      "img_a": "0c4c0dd9-1685-48c3-a09e-817816695016",
+      "img_b": "bca2c151-2431-4595-80c7-75480a196c6e"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E40_59_0045",
+      "img_a": "112bf6f9-0ac8-4ca0-a84b-ea29811fd871",
+      "img_b": "3dcd38ce-8adc-4c9b-92f7-768a33611f57"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0019",
+      "img_a": "49f0fa25-89cd-41a7-9c70-4d7d8d9be572",
+      "img_b": "7105d840-ed2b-42fa-a32c-ba10ff3604bb"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E60mas_0055",
+      "img_a": "356b2d20-3a74-4628-8652-cb7800eddc3e",
+      "img_b": "abd50515-15ea-489a-bdb8-c38dd3ef0b36"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0086",
+      "img_a": "05b91b32-5635-4071-b45d-6a73f8eea918",
+      "img_b": "b952a239-6b35-4d06-981b-4361d4bb8a9f"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E40_59_0124",
+      "img_a": "a81ed846-615a-4432-8e34-67b1169ebea5",
+      "img_b": "b0052168-b95f-477b-9220-e26a6d33f1d0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0006",
+      "img_a": "41ec1c4d-4c6d-41be-a305-bb43da76ac27",
+      "img_b": "bf179444-ea01-417d-b78c-cf9aa42f5e5e"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E20_39_0011",
+      "img_a": "1f0a35e1-1cd4-4d07-bacc-f22368f3cd08",
+      "img_b": "e3bfcacf-6bb6-4af1-b49f-0a3b0cda6f96"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0040",
+      "img_a": "0100515c-5204-4f31-98e0-f35e4b00004a",
+      "img_b": "6d9912ad-e56b-4ff3-931e-75b39df49c0f"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E20_39_0012",
+      "img_a": "0bed2d9d-8a11-41d9-b312-41f8c93791f7",
+      "img_b": "d82f792f-6240-4dbe-9a1a-6e3f60129828"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0091",
+      "img_a": "0702a884-c189-4a05-bcf5-dc72f4f406fc",
+      "img_b": "17d34b01-a492-4764-9ee7-1403ed7a3f97"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E40_59_0083",
+      "img_a": "6aefeac2-d497-47c9-939d-5558d039ae1a",
+      "img_b": "b4686a9f-c3a6-4cba-9400-b35ba566b74e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0053",
+      "img_a": "0b1d5b23-c3ab-41b5-b82d-a16a3d6b5674",
+      "img_b": "0beac0c9-331a-4aad-9cec-099aff98c399"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E20_39_0019",
+      "img_a": "1563a4ed-d5f5-4e31-8818-c5417109d403",
+      "img_b": "b2ea9c20-0653-4f5b-91ae-d91d7ff91339"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0119",
+      "img_a": "15884ec8-c8d3-471b-a234-059591200be1",
+      "img_b": "94211273-5b21-47fa-bbe0-7496e66672ac"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E60mas_0020",
+      "img_a": "3747c54e-e425-451d-90c0-943e99b873d4",
+      "img_b": "ac6b624d-71ba-44ca-957e-592a715f0ac2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0059",
+      "img_a": "ac51aa90-d1ca-4247-911b-09e5b324fa30",
+      "img_b": "b8fa31a7-52ba-4bd1-8b63-0568b6935306"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E20_39_0029",
+      "img_a": "0c2e5286-bb2c-427f-98be-8fc3796383d5",
+      "img_b": "dad6c631-7bff-4bcf-bdbe-a91a9be2ac01"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0090",
+      "img_a": "831259b0-87f1-41d2-8968-d8a57914eb3b",
+      "img_b": "aabc17eb-8303-4d12-9222-f2b2c07371e0"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E20_39_0039",
+      "img_a": "4878535b-ef11-4656-b44c-ed21d223e4d3",
+      "img_b": "8e52b303-1920-4d5d-8487-d86fb4e3e315"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0044",
+      "img_a": "b697ecb0-3185-4ea6-a460-c5357b452e7a",
+      "img_b": "b97e765e-a0c1-4f91-b62f-07df0bae33a7"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E60mas_0096",
+      "img_a": "3cbb9e96-b202-40e2-bff0-176d31500640",
+      "img_b": "b97b78b8-bcb0-4694-aa55-d3ca9c4396df"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0084",
+      "img_a": "a2cd771c-cc13-4676-806e-73bd45e25373",
+      "img_b": "c98eb387-08eb-4a10-ad95-007e8c52c7bc"
+    },
+    {
+      "pair_id": "V4_N1000_LO_PA_E20_39_0050",
+      "img_a": "bd35798d-704b-4e3e-83c5-7957dfdf6715",
+      "img_b": "d59c097e-726a-415f-961b-803b10aa43ed"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0104",
+      "img_a": "38b557eb-bf26-4da1-b6ec-5674cddc9ef2",
+      "img_b": "3f25e62e-b79f-4cdd-8607-adc010808d4c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0057",
+      "img_a": "1a32542e-bc47-4703-82a7-d88bedc8c07d",
+      "img_b": "b62a6a88-6ad1-43cf-ad59-6d171e89b265"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0136",
+      "img_a": "c2e05765-ebf6-4e52-ac88-1e9d928282b8",
+      "img_b": "f676d04c-a1cb-4714-a17b-e3bf1ec329d7"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0050",
+      "img_a": "9e310044-aadf-4584-871c-b0db5fc0982e",
+      "img_b": "a2a093bc-6179-4a31-bcbb-645d2f136a80"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0095",
+      "img_a": "3858239f-f7ce-4858-94fb-095174a6c0e8",
+      "img_b": "bfa45a99-7125-4d61-966b-c51e54dcbf10"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0028",
+      "img_a": "b3dd5571-cf7a-4538-bb22-12ab1d62cc90",
+      "img_b": "e2bc24a7-e469-48e2-9d5a-6ffc8557d59e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0128",
+      "img_a": "57a3b6a4-4b5d-4436-b526-275ba2586b46",
+      "img_b": "b724406f-51b8-4134-a9eb-2185696cbbfb"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0126",
+      "img_a": "93550df9-7f67-404f-a974-516acecd5c48",
+      "img_b": "e16fae2e-675c-42e0-becb-27770deacfcf"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0146",
+      "img_a": "94399962-8f89-4dfa-a93f-7a3df88feca5",
+      "img_b": "fba0309a-edbe-4d97-b806-f6fe8460ced3"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0153",
+      "img_a": "0a9fd225-a33a-47de-849e-156933b21296",
+      "img_b": "a3914966-dba0-4178-8efa-20f3dbb5e75e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0087",
+      "img_a": "863a923a-3906-42d3-92db-76c900091fce",
+      "img_b": "fbb1a00f-e687-4f08-a085-94ba2a3ff0ec"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0059",
+      "img_a": "339d0607-e869-4869-ac6d-379172682713",
+      "img_b": "6db53e07-4656-47e7-bed7-5782fd117f91"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0054",
+      "img_a": "36cf3250-2ea6-4ef9-8143-c1bbafe83475",
+      "img_b": "bee9c557-4bce-435f-8de8-bfb37663ccc6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0094",
+      "img_a": "3cfaf293-a1a0-4130-b994-ad3df8a4008c",
+      "img_b": "72fcb14d-5126-4976-b31f-ad2d21d2462e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0099",
+      "img_a": "7b7d7bf3-0684-465d-9a74-f51887685387",
+      "img_b": "b01ee12f-55ad-4548-84ac-a560a0a429ad"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0024",
+      "img_a": "bfd8ef59-552b-479a-888c-1444384b828b",
+      "img_b": "e7f182ac-e84e-4e0a-89f9-be61ea3c66c2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0140",
+      "img_a": "240d4da6-3775-4515-b884-d67bccc47496",
+      "img_b": "be1a004a-5911-4b0f-a431-bf909eed1e60"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0072",
+      "img_a": "72dbeeca-38a3-4375-942a-9c3b098da64a",
+      "img_b": "e1c9d1ec-05eb-4bf8-9d64-2aea82f43d98"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0075",
+      "img_a": "274f1a78-5887-4694-8fd6-a1847d9bc486",
+      "img_b": "b7bee95b-ea79-46de-ac78-94ff8328a274"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0004",
+      "img_a": "3f375c9a-9059-4886-9275-165281dd41b0",
+      "img_b": "ec81f707-4d7c-4a97-ab27-048c805f5395"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0026",
+      "img_a": "04d59a79-e659-49ca-8790-511f89ac3e1b",
+      "img_b": "2a640896-7f55-4136-95ed-1b8a9e208005"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0123",
+      "img_a": "d2bc881e-3183-4c82-9852-26ee582b5764",
+      "img_b": "f137ed32-7a53-4b47-b7dc-a75a20701ca3"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0092",
+      "img_a": "67ce8121-c2fd-493a-ae78-f256b3c1b0f0",
+      "img_b": "71c99471-4012-425d-b52d-17f161aa1262"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0031",
+      "img_a": "2dce719f-1702-406f-a471-03f033f1822a",
+      "img_b": "730b6928-fd01-4955-b4be-bca1e1e9306f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0034",
+      "img_a": "62bfeec8-bc21-4903-adf0-5aeff23ede5b",
+      "img_b": "b47a751f-a3d5-4c63-a738-ca2b7761c58a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0122",
+      "img_a": "a422ca04-b11f-4995-a7b7-a9f4c0988f30",
+      "img_b": "c1628c47-5ba3-42dd-8df3-7ad3abd57ad0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0156",
+      "img_a": "066d9e27-e48f-4453-b1e1-d73c34910722",
+      "img_b": "19a62d7a-3d7d-4b5b-8dca-3247af94f339"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0012",
+      "img_a": "31428408-0d97-4ff5-b387-8d1c95cf5a0d",
+      "img_b": "34aba493-c3b3-49db-a2fa-b65345248969"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0143",
+      "img_a": "07c379f0-8ceb-4ba9-84be-cfbb29de8ba5",
+      "img_b": "ac3e813f-0c91-461e-83eb-e3bdac5bb756"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0009",
+      "img_a": "2bd2356b-305a-4726-9a47-034da8f5f2ee",
+      "img_b": "aac0f44c-3942-460a-8d75-ece0ac88ab0f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0013",
+      "img_a": "2d09d0bb-a4fb-4a50-99c4-496ad756533e",
+      "img_b": "b27ce840-3616-4cec-8499-fa7dc760c387"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0076",
+      "img_a": "7242e926-d7f8-4b5f-96ec-306a5b393d08",
+      "img_b": "8992fd71-2070-4b0d-8098-07940eddfbb5"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0030",
+      "img_a": "2feb2bad-6b36-4067-87f1-54d39235e3c5",
+      "img_b": "bfe41d70-219e-478e-85ba-9c8226b572f4"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0005",
+      "img_a": "321b9103-0c96-4719-912d-b9b94e222077",
+      "img_b": "a3ff8160-0b83-4f41-9880-201c7981a2e5"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0064",
+      "img_a": "35477f5b-9747-4f99-b1ce-7c97150cccfd",
+      "img_b": "829c0125-36d6-4bce-ae3a-6e1aef128f51"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0134",
+      "img_a": "4240c194-667f-498b-989f-ae7bd19e68a0",
+      "img_b": "a5dcb09b-5ae9-47a6-a561-524d7838b22c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0051",
+      "img_a": "0a825a59-c034-481c-b596-9c7f0bc42c2c",
+      "img_b": "8cd0ae94-29a7-4c44-a95d-ac1415018644"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0045",
+      "img_a": "32764f2f-ea89-4d7c-aa7d-e70366218270",
+      "img_b": "5e36040b-0804-4c66-a879-32afdacf18ce"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0041",
+      "img_a": "ab96fe46-8079-448d-a9e2-76b8e096e6ae",
+      "img_b": "bc48ee69-de8c-416a-b023-b2f841b3be1d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0001",
+      "img_a": "29576186-ed47-4331-8ea0-08d899822c1f",
+      "img_b": "914dae25-a1f2-4a77-a368-2d5d5907ac74"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0090",
+      "img_a": "31a115d1-ad82-4fd8-be3d-76d918338afa",
+      "img_b": "952d444d-b0b3-434f-bb33-59e411657688"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0013",
+      "img_a": "80bca6c8-5cdf-4528-85d6-aa6f3336664b",
+      "img_b": "c3a56044-440d-4163-a813-3c3f6fd5b68b"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0082",
+      "img_a": "b255cf25-6d4d-438d-af57-95f8e8f3654d",
+      "img_b": "bd9af100-1805-4e0a-8875-4a4b7195f0d8"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0103",
+      "img_a": "8f8feef4-b211-4d70-83eb-cef152569c34",
+      "img_b": "b2ee7b2c-80fe-4d55-bc64-807b839690aa"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0002",
+      "img_a": "b1c0e005-6c1f-4231-b878-415b4cf1b578",
+      "img_b": "fe539da9-f41c-404f-bf48-cc20a30a201b"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0101",
+      "img_a": "34b275e2-88a3-44a1-a8ad-16d8d79b1999",
+      "img_b": "7e2b8ceb-9db2-4159-9e63-96d734dd1218"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0006",
+      "img_a": "3ebe379f-90fc-44a7-9602-71c5abfdd50a",
+      "img_b": "e13739bf-ff9c-44eb-8839-fa8c61bf8a14"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0097",
+      "img_a": "ac38760f-7332-4278-b011-982c9615f3cf",
+      "img_b": "b9cd9ce8-2450-44bc-8e83-9cab6b7b35ef"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0141",
+      "img_a": "1f5f34b6-8e8d-4e25-88fc-6ba1b5b0ac06",
+      "img_b": "35926045-c5ed-4db4-9f3d-2e77bda01d14"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0031",
+      "img_a": "57906d1b-d8dc-473e-8be1-c0e11e217054",
+      "img_b": "70d2139e-967a-4fa9-b44d-b1515b82af4b"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0018",
+      "img_a": "ae47e8ca-08cf-432e-8f3f-bbfc8413570d",
+      "img_b": "d7ba9479-e67a-44dd-8a2b-8a6bea055e72"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0098",
+      "img_a": "81b3ca12-841a-4c71-8fde-7fbcb835b6c9",
+      "img_b": "f3142a9f-b625-41d9-a7b7-9a4aba0c2abb"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0056",
+      "img_a": "aa5418aa-065b-4dfe-b61d-3cddd302b4f2",
+      "img_b": "bb65756f-f78d-412a-b5e6-c7fe81c9eb4b"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0043",
+      "img_a": "39ced0d0-246c-430d-9bea-efc60bfa487c",
+      "img_b": "81785a74-18ad-49ba-92c6-e570b0d4ce57"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0019",
+      "img_a": "5c50e664-6bcd-4c92-b4d7-aa6a6fb1f46e",
+      "img_b": "a36bcdda-c363-4ae6-a8b9-47bb0e05dc43"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0023",
+      "img_a": "182d2f6f-1cf5-42a9-a178-9ae0786c9236",
+      "img_b": "297bc9fd-b7bd-4c9b-a46d-9131a3b9ffbb"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0109",
+      "img_a": "36f775ee-d044-43a3-bbe5-000ed7b498b8",
+      "img_b": "df21b6dd-32b7-4edd-8b7b-fa1a35e0c043"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0054",
+      "img_a": "59491c73-0991-4643-9ddc-3475e02b14d0",
+      "img_b": "b8131ece-c783-4814-9ce7-c0edfc2c9c64"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0015",
+      "img_a": "37280a31-74fe-474a-879e-d349dd211e18",
+      "img_b": "373a5932-9260-40b0-9762-f5420f1fc4e5"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0057",
+      "img_a": "3b75d0e1-a430-4d1e-a89e-672d25ca6953",
+      "img_b": "bf1da0dc-850f-47e9-aad9-a5a94d6e67bd"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0061",
+      "img_a": "0444a527-72cf-4bc9-b17f-100cf7acc889",
+      "img_b": "b2b28a22-97fa-48e6-995f-1fe04f72497a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0060",
+      "img_a": "192c7502-0bb4-4479-ae6c-9ff142f1c684",
+      "img_b": "bc6dbf80-6754-4d9e-8bd8-2c225594cf7c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0091",
+      "img_a": "99b9190e-c092-4d21-bc5f-d6c82c513c92",
+      "img_b": "bd0bb326-cd0d-4dd8-be1c-25c15b076377"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0115",
+      "img_a": "4d5ca402-e14a-4b6c-86cd-d25512b31047",
+      "img_b": "b8d5cabd-d5b5-4ac4-b1d1-f0f80be47619"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0090",
+      "img_a": "699aa162-5dfe-487a-a8e5-5ca7fa3efa20",
+      "img_b": "f002b136-7acc-42e3-b989-071c6266fd60"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0105",
+      "img_a": "3a364ace-4994-4be2-a3e2-cab2627c740e",
+      "img_b": "729ad38e-12b9-4bc5-8773-cd1615b5bd04"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0029",
+      "img_a": "3f2bb376-afc0-4bd2-94bf-64b55746917f",
+      "img_b": "b84fca75-6c3f-4026-b65f-c9130c409e4d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0150",
+      "img_a": "38c31493-fc1c-49e2-8e16-88abd447dcfe",
+      "img_b": "c3853f9a-a16f-4ee4-8bdb-5f636755855d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0130",
+      "img_a": "05744f1d-2fa5-41ce-85d3-3df6a7302064",
+      "img_b": "3d895c52-0627-42b3-ba67-41a08f387da0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0082",
+      "img_a": "bf2b3b65-b21f-4e76-b3b3-98effc784a2e",
+      "img_b": "e18c7203-a029-4cf4-8151-2bc2460c390c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0068",
+      "img_a": "061b44ff-fd22-473d-853f-81da70e14a63",
+      "img_b": "17a5ce04-809a-42ed-9e58-100cfb33de7a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0095",
+      "img_a": "6ceb3cd1-dcfd-44ee-b02a-0cf6e981b081",
+      "img_b": "a57aae30-eb23-4e9d-b11a-4c304c823364"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0102",
+      "img_a": "3690bde1-7419-46a5-baa2-14b88feed1ea",
+      "img_b": "963b58ae-2175-4aa5-90be-c37d44809c91"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0075",
+      "img_a": "25300d70-86f1-4be6-83a9-f6ae31a0b451",
+      "img_b": "35a379c4-1e56-41f7-8a25-a1c2e9b88464"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0014",
+      "img_a": "5dbb418a-7dc7-4ceb-a3f0-956b28b39734",
+      "img_b": "c69a011e-1c12-4866-96f3-8a692ff2763f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0064",
+      "img_a": "33c66fa9-6a08-4d0d-b309-88ce91a217c9",
+      "img_b": "3f2ec62d-8a48-475e-b6f2-ad2f87ccd631"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0079",
+      "img_a": "319c7cc1-72c8-4b0d-96b2-bf6de8c26021",
+      "img_b": "714f9b26-0dee-401a-9f15-ae432961c820"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0112",
+      "img_a": "a9c3b3d8-0e8a-4b5f-b05d-d66f5f8fe2ad",
+      "img_b": "b52244ed-5e8f-4ab6-a2b0-9bed4ab0ff2a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0007",
+      "img_a": "3d7cde16-cbce-4a84-997c-11b9befe3f23",
+      "img_b": "5b9dbcce-4621-4180-bd1d-805b3ce9d7e0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0030",
+      "img_a": "34c9ca0b-413a-447a-ab1a-66b08a53af7d",
+      "img_b": "9039dfee-f9b1-45ee-a487-ab6a51d7cfe0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0021",
+      "img_a": "329c254a-e6bc-44cf-bc09-365d5d43f4df",
+      "img_b": "c33d14fe-bae6-458c-b6d8-b36fce161298"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0089",
+      "img_a": "a85de598-dc47-445e-982b-e0db1c3d18db",
+      "img_b": "c145df8e-9631-468d-af7f-5690c11c2c88"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0010",
+      "img_a": "d20eab1c-69ed-486e-826c-7c0b15dd61b3",
+      "img_b": "dc244dca-9414-4555-a2b0-935933366861"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0080",
+      "img_a": "0d9b1283-fc24-4fd3-a520-bc5d563e13e1",
+      "img_b": "bf4649af-b05d-4b63-8b6c-dfac44e5750b"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0069",
+      "img_a": "393e9541-7b37-47cb-a706-a3e518f440af",
+      "img_b": "3b84f97b-fa88-424a-891c-e57c3b92c062"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0074",
+      "img_a": "3748c51e-06c7-488e-97be-dac0614f5c17",
+      "img_b": "8d14d37c-f6de-4138-b8b9-20613c8befc2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0073",
+      "img_a": "3e120bed-fc23-42ac-85e6-59a28a1d215a",
+      "img_b": "d22e3d9f-99a9-4537-a0ff-fc3c1f349ee2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0065",
+      "img_a": "0ab601ca-5f86-498f-89ab-73208a353e40",
+      "img_b": "a5282327-a8ac-41c1-b4fa-f6a5db60d992"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0066",
+      "img_a": "bc7b5348-574e-49a2-a20a-719d942a9c31",
+      "img_b": "e6237a2c-514c-477b-8e79-727ebb9436a3"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0127",
+      "img_a": "270d287b-5f32-469d-9f88-f4a87f27ef47",
+      "img_b": "77c809fd-1fb7-4dae-a0e6-33408425eb92"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0085",
+      "img_a": "29cfef18-40c3-489f-adcf-05bd93765b9d",
+      "img_b": "fd43dbd5-4dcb-4b62-ae2a-e991a703b48d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0020",
+      "img_a": "77326677-302c-48aa-b578-953e266790d5",
+      "img_b": "c2abea3d-e666-4be3-a0d9-352e980c13c8"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0041",
+      "img_a": "73bc84c5-99b9-4e31-b8db-e3707aaf3576",
+      "img_b": "ae01a62f-cbca-4f9d-bf40-2962929e5e0e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0036",
+      "img_a": "1328013e-dca0-497b-9523-072bc6b23e17",
+      "img_b": "bb1e0002-241f-4b8d-83f9-dc3954dc3cd7"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0034",
+      "img_a": "131cd368-4db7-4883-9408-47da2b59650a",
+      "img_b": "2d370cb1-791e-407e-9408-9156664de6b6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0077",
+      "img_a": "3a58fb6d-911e-419c-b00e-b7d29918baf1",
+      "img_b": "958ef5a8-9119-4b34-b009-6a3fa8abff64"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0081",
+      "img_a": "1aeb19e3-7365-4d66-afef-5157a3aca280",
+      "img_b": "edf1fe7e-46a9-47be-8f65-132b2f8dd56a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0052",
+      "img_a": "a1c8a30b-9978-4be6-9be1-d55456ef2480",
+      "img_b": "bf294753-f056-49b4-9aab-a486265a98bb"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0104",
+      "img_a": "1565fd6c-9432-454a-87e4-937fd5ad5b60",
+      "img_b": "a1e46713-1cd9-4360-9a3f-5e57e418c5a2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0085",
+      "img_a": "b61e3955-0a8d-4678-9746-b7202fd6d777",
+      "img_b": "bd562b4a-0bcd-4d3f-8fe5-b8bfb3875b1c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0008",
+      "img_a": "5d1d1eb6-1c43-416e-b280-7aa689c4589a",
+      "img_b": "bb51a303-4438-43ae-b843-415616c99b0d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0015",
+      "img_a": "3daf4e31-32b6-486d-8091-4747a365cf60",
+      "img_b": "9305cf44-0565-4dc8-8e45-103cede2b3f9"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0113",
+      "img_a": "489a175a-4c5c-4b7f-8fdc-cd8514404dbe",
+      "img_b": "628eea1d-9db2-4a99-acb3-0d846c3ac48f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0052",
+      "img_a": "b2dab5c5-79bb-44c1-9051-7189d2a9aab9",
+      "img_b": "be00aef3-ebcf-4306-9960-a41b3c0cdafa"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0036",
+      "img_a": "c059ced8-e99a-4fff-a734-b01cae2491bb",
+      "img_b": "d967c678-30f0-48b4-9563-167e746e972d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0016",
+      "img_a": "19370915-6723-41fe-be09-29defbd9b7c1",
+      "img_b": "3258ba2b-f4fe-45f2-ac47-5d6d1fa5819c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0004",
+      "img_a": "8bc63e87-a51f-445e-a7a3-91014a85b985",
+      "img_b": "ba1e3912-82c7-4e15-9c46-46fbf780b2d9"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0011",
+      "img_a": "852a3e14-dd80-4965-847c-913e49c53239",
+      "img_b": "bf7225ea-722d-483c-8fd6-3118966ca7b1"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0089",
+      "img_a": "9911bf13-bce6-4b33-b866-1944aca8fab0",
+      "img_b": "bac5d49a-c506-4db8-b9e6-e3bec2f8abdd"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0100",
+      "img_a": "2cd0cbc4-bf35-49de-963e-8ee3fd08ca75",
+      "img_b": "ad5a2700-3388-499a-8584-d811cacac4ac"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0098",
+      "img_a": "1c20a2ed-7081-4e30-b5f8-a329c51d14f1",
+      "img_b": "edfb87ef-944e-42df-a5f1-49b415d1741a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0027",
+      "img_a": "17bb233f-6ee9-4645-92ee-b415499f691a",
+      "img_b": "bfb32559-717d-4a13-81b9-1b9fa902f4f2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0016",
+      "img_a": "a20667cb-b7b3-454c-8fa8-2acdd4bd0604",
+      "img_b": "afe73151-621d-439f-a42f-b970900e2bfa"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0057",
+      "img_a": "03e4827c-7338-4de3-9ac6-8831ba5637e9",
+      "img_b": "0ca8314a-88e7-4661-b5fd-3bdee5fc2616"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0010",
+      "img_a": "23ab8dcb-0331-42b0-8058-45676e48675e",
+      "img_b": "8a545321-245d-4e23-a4ca-634a90c5ba89"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0049",
+      "img_a": "af7ebb36-6ff3-4d40-9330-3bc530b1f7fe",
+      "img_b": "bf506a9c-19c7-4dd8-acb4-b8d6569091d8"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0072",
+      "img_a": "8502b7bb-f681-47a1-aa45-06f6b692841a",
+      "img_b": "b95ddea5-0c01-4b30-817a-e3daa23c723a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0094",
+      "img_a": "11ff35a5-51dc-41d7-afe1-588ff59cbc4b",
+      "img_b": "33838dc8-dc3e-443c-be25-609ce5d66743"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0038",
+      "img_a": "852156be-0aab-4dc7-95d6-eda950096d0f",
+      "img_b": "ad23629c-4db1-4b9f-87cd-625d4e1e2cc9"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0152",
+      "img_a": "0ab261f9-4eb5-42ab-a9a5-e918904d6356",
+      "img_b": "a2907d58-d777-4ddc-8877-f784f14c0c27"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0087",
+      "img_a": "36283110-2808-4ac2-9dc7-c8e2a6754c83",
+      "img_b": "acb491dd-0170-409b-a5e4-7970ac3f1a32"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0100",
+      "img_a": "1497c967-d7c7-4c43-abd0-66a71e68e66f",
+      "img_b": "2cafbcf4-4191-44a1-b81e-b3b6c75ecc7d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0029",
+      "img_a": "2af7c7b5-4b57-470a-9b31-1f167e3e500a",
+      "img_b": "5620c301-4fee-478e-bdb0-124a00010443"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0070",
+      "img_a": "eff33651-3ef2-4acf-bbd9-c5d785640fc6",
+      "img_b": "f7379744-be39-44b2-8816-a743857bd6a6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0039",
+      "img_a": "32b0d04e-72fd-429a-8f71-6d1089e24415",
+      "img_b": "ad69b71d-7005-4f1e-a6d8-27d84106c9af"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0084",
+      "img_a": "b460b35c-214c-45b6-8306-3bf234116ca9",
+      "img_b": "b4857f8b-e6af-44da-84d3-ba3608ca7cb2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0094",
+      "img_a": "0a6a5956-58cf-4f17-9e39-7e0d17310f67",
+      "img_b": "ab940f3f-3e24-4923-9907-17b3507157be"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0009",
+      "img_a": "f9a571b8-65a5-463c-8ee7-db2f3728f5d2",
+      "img_b": "f9cddf36-c6d7-4936-87b3-e307a77dbbf2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0061",
+      "img_a": "aaf27f12-2f10-4f29-bff2-ab9407234c83",
+      "img_b": "bf2703e3-8466-431a-85ea-15a1f6976d0f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0067",
+      "img_a": "3485bc68-5c84-479c-8ec6-17fa1b6d7a2c",
+      "img_b": "add35dae-274e-4e32-acd7-babdcb3e390f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0018",
+      "img_a": "381e2cd6-431e-4cc3-b6b0-5771b5741d8a",
+      "img_b": "40473564-beaa-462c-8457-59058198bd25"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0022",
+      "img_a": "34fdff09-5bc2-4df5-b8cf-3c37662037c8",
+      "img_b": "5337cc53-2e5d-4583-8173-c130cbe8fc74"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0002",
+      "img_a": "17da6531-1b17-43c8-b052-c5e75b582730",
+      "img_b": "3036ca10-8d42-4749-81e2-8ed235a6a567"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0015",
+      "img_a": "bdb97b05-a8f7-4cdc-852f-f5398582eeb8",
+      "img_b": "c08f10a9-1c81-4c81-b411-a53c7b51f20b"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0069",
+      "img_a": "3f7e55d4-fa63-42d3-8732-98d16f2e34be",
+      "img_b": "76cf9b95-b598-4788-9a10-77061046ef98"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0068",
+      "img_a": "a7a95de8-1075-49df-a0ed-edc1baca084d",
+      "img_b": "ad99c503-84bd-4309-9d4e-2a35a77b7b4d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0001",
+      "img_a": "14996682-7fb0-42e1-a925-ab2a639bae18",
+      "img_b": "9d1ceb1a-66ef-4135-a905-3d7b51b0fb4d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0079",
+      "img_a": "6a2d8b64-cf13-47e2-bed9-41a6b801e1fb",
+      "img_b": "84102d80-4e38-4676-8012-1e76204dcefc"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0006",
+      "img_a": "1a7606e0-4d81-4bbe-ae22-93ca30540cb9",
+      "img_b": "b79d126e-d469-4dc1-82e8-b3167e6b52d3"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0096",
+      "img_a": "a6148502-53a7-4916-93c1-9fa49c9a953b",
+      "img_b": "a696320a-43e2-4f36-bb75-3b435ddceccd"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0008",
+      "img_a": "67d3851d-3518-4f78-8386-9ef96574e1fc",
+      "img_b": "aec5b2e5-ceff-4e21-a089-19efcd0c3d45"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0066",
+      "img_a": "70a630f3-c0cd-4487-b07f-87e2bbe961e0",
+      "img_b": "8fac10c1-1b23-447b-9169-ea50cae270c2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0083",
+      "img_a": "2fc6c353-a51d-4eb7-ae51-d971f12a38d9",
+      "img_b": "acb5c720-f741-415c-993c-65855be08ffa"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0035",
+      "img_a": "a6d7b6da-d474-4195-8270-08fdfd6e8a20",
+      "img_b": "e0af96b5-9e91-4cc7-84c7-a3d04d4c9405"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0021",
+      "img_a": "15697b54-5aa8-413f-8bc0-12d790340fff",
+      "img_b": "6e32b376-5740-4565-abd0-b41035f7db64"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0040",
+      "img_a": "3da7cc6a-7864-4ab8-8842-297650b7db19",
+      "img_b": "77a50626-2a5d-44a8-8013-af001549b769"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0022",
+      "img_a": "35d5dba1-22ee-4f68-b28f-bd16ae96ae00",
+      "img_b": "fd45f813-2237-4639-b340-2e1b97737da6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0121",
+      "img_a": "a679589b-9b88-4010-825a-cb3653587e78",
+      "img_b": "bda64685-d0c5-4f57-920b-4fa3eaa9bc6b"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0046",
+      "img_a": "7bca5ce8-2b0c-4fcb-95b5-f43470092618",
+      "img_b": "a0c4fc4a-52c9-49df-8564-5d23e9d0ebc0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0008",
+      "img_a": "85ea73b8-aef6-43a1-819d-0ceb0af633f5",
+      "img_b": "f979069d-6915-4f84-9b97-345f35ad2083"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0099",
+      "img_a": "02285fa4-35b7-4af6-b88f-3cac45a7f5c8",
+      "img_b": "32652bc7-21e2-4aa4-ae0c-461950e4c131"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0067",
+      "img_a": "3838db1d-2236-4c84-b6bc-2c81606dd34d",
+      "img_b": "a31468bb-700c-4430-ae7d-8a547db8fa5f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0118",
+      "img_a": "56eaec61-0b13-41db-ba1d-85075dbc0b7b",
+      "img_b": "ac648f87-a79f-4ce0-9439-23a8dd886b71"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0063",
+      "img_a": "3818b3c2-3960-4490-9615-2747147f1950",
+      "img_b": "636c69a8-5df4-43a5-b723-fd6372cf7f89"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0035",
+      "img_a": "3d0964c8-b41f-4e3b-a871-fbaca943558b",
+      "img_b": "53d91b9d-2b76-4f28-bf6a-f1b79effc6e6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0125",
+      "img_a": "9a8d7f49-ec4d-40db-998a-a1b81ad9ac52",
+      "img_b": "aee1bed8-19e1-4ca5-9d1d-3ebf08a06156"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0025",
+      "img_a": "b3cf158f-1275-4a42-9073-447d96c19a21",
+      "img_b": "d930583e-0c91-4b5f-9a23-0f71f0349586"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0135",
+      "img_a": "06737bed-8dc1-47d9-8c30-324282dcc84d",
+      "img_b": "b489923b-d8be-4e8d-8620-bea0343a2f67"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0051",
+      "img_a": "6821b958-8b00-40f0-8ec2-8912d21acfaa",
+      "img_b": "b7069aa5-9e33-4918-aba2-f76b0abef6a4"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0050",
+      "img_a": "a082d750-3663-46ca-bf52-cc32b2f403c9",
+      "img_b": "a0a8370a-dc3f-4f70-a440-e3fa9827928a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0028",
+      "img_a": "9ae26474-0da3-437d-a0dc-744b8c474bba",
+      "img_b": "bb6d8e4b-f416-435a-8dee-fe3f60b4db11"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0078",
+      "img_a": "74d04109-2cd0-497f-a3d3-b04fcbd34b10",
+      "img_b": "9e14bba9-48f8-4382-b606-d47030e9b893"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0023",
+      "img_a": "bf5255f6-1130-444c-957b-b2ef01d01167",
+      "img_b": "dbfc2da5-fc7e-431d-b05d-9a0b580c357f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0037",
+      "img_a": "bc92c935-81cf-4e5b-8edc-381c0327072b",
+      "img_b": "bec77715-a15a-4725-9adc-792af4dcc1d4"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0058",
+      "img_a": "26950e98-3b48-4d7c-b2d0-daa4249be551",
+      "img_b": "3538b9f3-b604-4e3c-8f04-bb5b1127733c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0021",
+      "img_a": "0bcfe7ee-ada5-48de-990b-2a2fd6c6ed15",
+      "img_b": "c28f7725-70a7-4b55-953a-44d28ecdd4fb"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0031",
+      "img_a": "8a746dc0-cc72-4f17-b0b1-388cecd3022c",
+      "img_b": "c2dd9e3d-9cc4-46c8-9109-0c438b2f7f1a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0099",
+      "img_a": "b54f130a-94fc-49ae-a6b2-5e1c870720a7",
+      "img_b": "cb8eb60c-ebe6-4d95-b740-61a7b2606af0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0025",
+      "img_a": "aff963a8-7c66-453f-b247-b99fac926e2f",
+      "img_b": "f59d592e-2807-4dd0-8e56-810be8c02fac"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0024",
+      "img_a": "b501b40d-18bf-4b25-a0a4-f93634162375",
+      "img_b": "e30028a5-ccf1-4afa-8cd8-5b6129483e96"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0055",
+      "img_a": "8feb2bb2-88e0-4796-b5c5-005159a8d8d0",
+      "img_b": "af2cd4c9-097a-464f-8956-3e1a977696af"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0120",
+      "img_a": "16923fe0-5e98-4bcf-92e6-65d10161660d",
+      "img_b": "20fa542a-4930-46eb-8e1b-3e938980e6ea"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0017",
+      "img_a": "7d1b94bf-9fb6-4191-bf69-09549b4a3b96",
+      "img_b": "b364396e-eb60-471b-9065-1eac897e5d69"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0071",
+      "img_a": "0d77cf1a-64d4-4f8a-938b-9b838d549090",
+      "img_b": "21b97415-1275-4483-9705-af9174fc2b4f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0014",
+      "img_a": "0812652c-3d92-4cda-9a06-c9d232e0b96d",
+      "img_b": "a8d39eb7-7495-410b-8c23-0723b5245dae"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0102",
+      "img_a": "e821a416-aed0-411d-ab8a-7813185384b9",
+      "img_b": "ed5ddfad-977d-4b5c-9584-ba676b156f2e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0144",
+      "img_a": "17ec1772-41a6-4bd6-a2a0-b9d45599eb28",
+      "img_b": "35ffa64a-fc84-4582-95ad-40d4eab93197"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0005",
+      "img_a": "594df72e-4237-41a1-8712-73f91c596cb4",
+      "img_b": "755233cd-2ad2-4cbc-b927-97243e46135f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0053",
+      "img_a": "085a6486-c3b3-4ca2-80f1-be07d23e853b",
+      "img_b": "97b7fb68-359d-46f4-b20f-5cb82bb8dd81"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0092",
+      "img_a": "b9201f87-a5ef-49f1-b45f-4c54272bc5d6",
+      "img_b": "e6dc5d04-2f76-425f-99d7-cae3aa095122"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0063",
+      "img_a": "26aa5215-a443-459f-9aeb-976e65c11261",
+      "img_b": "bc84827e-f1af-43c8-a787-961139eb9940"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0151",
+      "img_a": "0c122fd9-6dc8-4224-baae-812ed5c4bd12",
+      "img_b": "bf61a6a9-03d3-4e18-8576-c599934b9cbc"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0003",
+      "img_a": "84032d11-9143-45a2-b3e9-955f9dc4b497",
+      "img_b": "c224f825-24b8-47aa-abdd-f03c0475a7c3"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0111",
+      "img_a": "9f756055-99fc-4a80-97b4-f89f98cf92d2",
+      "img_b": "bb4908ba-2679-4f7e-aeb9-c5c4577b40b8"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0049",
+      "img_a": "56a60039-bf00-44ea-aaf2-ea50b68c4dbc",
+      "img_b": "5ca7b965-3241-4b44-b6cb-32ad06bcca84"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0049",
+      "img_a": "2db5d817-4f4c-4773-afa0-ed3cdb3a5035",
+      "img_b": "fbbd0b3f-2305-450b-950f-0f88754ebd94"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0158",
+      "img_a": "10f3bffb-409e-4d8c-849a-f11144da7c3e",
+      "img_b": "17700745-d6cb-49cb-aa70-d725ba0165ae"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0106",
+      "img_a": "ab9faaf2-1f9c-49fd-9148-1ae56b695fae",
+      "img_b": "be443cae-043b-448b-b6e7-43477812b9cc"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0046",
+      "img_a": "0c0dbae5-b0a7-43b7-a964-11e6bcf40ae9",
+      "img_b": "d727db91-5f22-424f-8f18-3f8c7de40869"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0059",
+      "img_a": "1839045f-af6a-430b-8771-c984f87799b0",
+      "img_b": "bcc62394-8f62-47a6-a67a-316558298c49"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0065",
+      "img_a": "3ed5e37a-df95-4bf3-9ea9-fab48fc42f86",
+      "img_b": "641ead6c-0e54-4a5f-a3c3-e49d137ce16e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0131",
+      "img_a": "2e1956e1-8430-48d7-9888-910934acd22b",
+      "img_b": "bf9b012d-915c-4026-b989-c05312833b38"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0073",
+      "img_a": "7d5f828f-5c6a-4898-a64f-8364339f35cd",
+      "img_b": "b8834f0f-8ea8-4ceb-8ce5-d5dcb9569fb4"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0086",
+      "img_a": "7f6f91c5-70aa-4838-bb5e-0461f07ef1d7",
+      "img_b": "cb85b732-7abe-42b6-843e-c6884a619361"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0070",
+      "img_a": "0cbe5298-68a4-4de0-a693-46eb8e8858ca",
+      "img_b": "3ee3b4b5-b782-4f60-bf1f-b62589e573e8"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0032",
+      "img_a": "3b5ce046-19d3-4a6e-8664-0a5fa7e1014b",
+      "img_b": "b20c86c3-84f9-466a-a405-a0cd7207a84e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0036",
+      "img_a": "8d1a4fe3-329f-4eea-a5b7-953d617a74fa",
+      "img_b": "98325e35-8c87-418b-a7c3-81b1180e85ea"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0054",
+      "img_a": "17551520-eef9-476d-bdcd-9556dca30e14",
+      "img_b": "b5efdc67-97a4-413f-b62a-7d3edb9de1a1"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0107",
+      "img_a": "37a1e5df-1309-40c2-b943-0d347681258b",
+      "img_b": "db3c8b2a-797b-4178-9b68-09863e1a45a3"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0035",
+      "img_a": "38395193-8ed1-4d49-9f3e-4d9a2418eaed",
+      "img_b": "5893d5cd-50f1-402a-a8ad-55a49f0f5ebf"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0077",
+      "img_a": "a89d0ed5-5c57-4769-855e-6cfb7b9958c1",
+      "img_b": "ac7a86f8-447e-4062-9ed3-2361a6ea7fdc"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0138",
+      "img_a": "3a37447e-4d0a-4165-a5a2-74a015de8098",
+      "img_b": "815dd1c1-3e01-4038-9723-39d05e8b3cd3"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0137",
+      "img_a": "b1831e52-f668-47a9-a900-f42924698045",
+      "img_b": "d71602f4-ca1e-4651-8eb1-86bfde77556f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0157",
+      "img_a": "04dd9347-6215-4b34-a98f-a73e577aff9d",
+      "img_b": "bbdf6d54-a58a-40f7-b7fa-8f3eaf22e414"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0001",
+      "img_a": "1d7876e7-2229-41a4-b6f5-0ead284ed611",
+      "img_b": "88070db5-6752-437e-ad22-3f0f2451180a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0072",
+      "img_a": "77e922f5-6c41-4885-9e1a-f5e50c24d2ca",
+      "img_b": "9acc3015-cffb-414a-a8b1-87555ba73b50"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0069",
+      "img_a": "85ae17cb-e7dd-4d77-9bf5-8bccdae0f9a4",
+      "img_b": "b839c760-a39d-4d15-8c87-ab2ea5f572c6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0017",
+      "img_a": "074f8729-c5ea-4830-8249-9a04208eab5e",
+      "img_b": "b15b5ce7-ad31-4506-baac-e6316aaf6cf6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0085",
+      "img_a": "a2961d70-7b12-4eac-bb33-8567bba2d3e9",
+      "img_b": "b5463e1b-58dd-4541-823a-6b29bb1c3ae2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0048",
+      "img_a": "0daa445f-6b0b-499f-8162-91296e89f61c",
+      "img_b": "6dc49720-b500-4b82-8909-08bc243ea4df"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0076",
+      "img_a": "3282f02d-965e-4da5-acf7-b3d8e8154a31",
+      "img_b": "35a60fb3-459a-43a6-9c1f-066578ca5d63"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0074",
+      "img_a": "483d087d-712d-46eb-8f5f-eaa1a53ec2ed",
+      "img_b": "d5d46405-ff85-46fa-9c3b-2c21ad366f76"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0108",
+      "img_a": "ea475b41-c5ae-4d80-b5bf-d5af6f1b0c70",
+      "img_b": "ecc176d8-c3c7-43d8-bcd8-355bbfb84971"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0078",
+      "img_a": "357e0be1-1698-4b87-aa27-db197bc709ce",
+      "img_b": "e2efa725-693d-46a1-9abc-545ea633794c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0104",
+      "img_a": "0cbc601f-91f0-4f86-b780-ffeac24471c7",
+      "img_b": "b1f2db42-68ac-4c11-a4f4-3f6b8b6be999"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0039",
+      "img_a": "a6d95e82-3d6c-4047-abf2-505f059cdf17",
+      "img_b": "bebdcf14-c068-400b-b006-9d4169e18fb1"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0139",
+      "img_a": "314b6a0c-897a-4769-8e91-64816d8e5d8a",
+      "img_b": "6e73017c-4e3a-499b-a597-4a797bb179de"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0155",
+      "img_a": "617d8a06-9de7-4b9e-b7c8-a9c234a44602",
+      "img_b": "9b215f1b-5061-457f-acad-471ca01f774c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0034",
+      "img_a": "4ae0b788-62b6-486c-a95c-76764250c086",
+      "img_b": "6126c957-5789-4264-86c9-9fe21c0498b9"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0096",
+      "img_a": "32a5977f-f8ab-41c9-9b51-5387248e4675",
+      "img_b": "91fc2006-9134-46f4-819d-24893059183d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0101",
+      "img_a": "46c06db4-948e-4495-a9a1-d4f945a0fb6e",
+      "img_b": "f966c01e-ee55-4544-a700-032f9d538a2b"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0003",
+      "img_a": "17c3519c-2700-4357-87d4-94f0fb4f7bbe",
+      "img_b": "3a0c1a58-6d13-43f3-a5a0-07d8ecdf7fd5"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0154",
+      "img_a": "3fbd74df-08fb-4145-abdc-5e27828b3d30",
+      "img_b": "b2753475-d0b2-4dde-8a7b-311e1db27397"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0133",
+      "img_a": "3666d8e9-60ac-4d61-a527-a87a4fbe4459",
+      "img_b": "b1aeb5fe-529c-456b-905d-e7c0f37b072c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0051",
+      "img_a": "9a941e8d-d526-42b2-9322-cef1e02bba21",
+      "img_b": "a74060c8-870a-47e1-9bc9-c1226caf9a87"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0074",
+      "img_a": "3e9ff8ec-edfa-4435-a3ef-898b09b234bc",
+      "img_b": "3f20c5bb-e534-42fe-b3f7-b6c3c4ec01ed"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0030",
+      "img_a": "b6c45f07-6068-46af-b35d-302cd05ed4d2",
+      "img_b": "bb0e4a7c-5f47-4c43-892c-2ab317601edf"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0068",
+      "img_a": "349c35ba-a32c-4cef-bfe9-613da6d7054d",
+      "img_b": "a408f2c1-9ec2-49fc-8dd6-617dd540d512"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0010",
+      "img_a": "3ba80992-3ec3-421a-97b8-354f1a5dbae1",
+      "img_b": "a11a11e6-18b1-4efb-9c26-37f458bc1b0c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0002",
+      "img_a": "09ac8fc5-e8ed-410e-b167-3abaf28f0e2c",
+      "img_b": "3fa13d7f-8b18-443d-8dfe-2b098bfec24a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0075",
+      "img_a": "5f65bee6-5413-4c82-9f73-415793e1bef4",
+      "img_b": "74457e4b-4059-4ba4-959a-3a8e12b7d5f8"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0043",
+      "img_a": "5c666895-9341-42c3-8e52-af6d4650066c",
+      "img_b": "821694bc-d155-4690-84f8-268eb8da05d7"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0062",
+      "img_a": "40346c30-cf4a-4fe3-a6a1-935ac182a551",
+      "img_b": "d78166b3-fbdf-4d19-bc24-d805269418f8"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0102",
+      "img_a": "0902e0fc-fcf3-40b5-ac04-c3ecc14c2355",
+      "img_b": "8e67f906-1ff2-40a8-8ea1-c5b4887ce2bf"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0103",
+      "img_a": "ac1f192d-7a24-44c3-9175-819291bd4db9",
+      "img_b": "efa863b3-24a7-4688-9015-e656c933d04c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0088",
+      "img_a": "15b28846-3e6f-40d1-b497-cea5abed3766",
+      "img_b": "8d2681aa-f9f9-4ca6-92e9-27fbb546d0e5"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0065",
+      "img_a": "3866065a-3fb7-4253-97ef-930ab899a723",
+      "img_b": "909719b9-a1af-41a2-8ce3-bb99200a5cb0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0028",
+      "img_a": "822723b2-1db3-4f0d-a869-004a14a7bcdb",
+      "img_b": "c5d0608a-f8b0-4ac6-8dd7-56763aefd75e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0055",
+      "img_a": "05ead813-3c04-4e42-a5e1-4ca43294ece9",
+      "img_b": "bf70e20e-09a8-484a-83a2-2cc2d9bd9a4b"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0007",
+      "img_a": "6dc41591-33b0-4feb-a809-95bd1620f648",
+      "img_b": "b7b3da7f-7b03-4113-b832-e1aa2c46580a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0017",
+      "img_a": "11a355bd-9544-4211-bfa8-451777c1d3c2",
+      "img_b": "7d3f2d28-c21b-4a64-940c-c635176f35e1"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0080",
+      "img_a": "6f5d9135-ffc5-4076-872d-ba8a5bf7e8e4",
+      "img_b": "b8a8a107-1797-4437-b71a-ed1f980fa4a6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0047",
+      "img_a": "66dd2ba0-b107-4261-8acd-6a6a782f1d5f",
+      "img_b": "ad800121-7222-4b35-abbd-72889217ce37"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0077",
+      "img_a": "3e07be0a-9693-4f9c-9295-9e72b3e2a872",
+      "img_b": "7b4f5dc1-3585-4cf8-83f9-39df3101feb4"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0116",
+      "img_a": "68eede7b-2f55-4d00-8158-a0801fa7193b",
+      "img_b": "b3198fbd-a80a-4b5b-8a12-f89bb4a72b4a"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0132",
+      "img_a": "9e763f85-b627-45b6-ad70-2982aae80d5d",
+      "img_b": "ac26a72d-2ac4-4e08-8761-7d48b67d0726"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0042",
+      "img_a": "3f2c6378-2869-4f4f-86a8-c83cc15d8580",
+      "img_b": "608623de-7a7a-4988-8e94-61d8a0a1cbd3"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0033",
+      "img_a": "a6905106-5479-4725-b81f-532376d24222",
+      "img_b": "b8eef91b-bbe7-443c-9e05-b756108d7344"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0081",
+      "img_a": "2a4489f6-6f7b-46f5-a937-281206307943",
+      "img_b": "376a90dd-55c7-40a7-b5ea-73cafe9d75aa"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0087",
+      "img_a": "770b8908-24e0-4c1d-a3c0-4d75065b02b7",
+      "img_b": "b7f5ecee-6ab8-4dab-a4b7-fefee43cd079"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0083",
+      "img_a": "0695a0d8-d4b6-4dbe-bc04-497897e4516a",
+      "img_b": "ceb849b4-5618-4c3b-b34a-6ef007ae2ba0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0147",
+      "img_a": "351a2161-64fb-41c0-889f-653d320a406f",
+      "img_b": "e0cc9552-af6e-4b2e-8744-78689b0f2aaf"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0114",
+      "img_a": "0e724a83-c104-4d33-94a5-c7df6174f40f",
+      "img_b": "422d598c-f96e-40e0-abea-f6db2f9945ec"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0011",
+      "img_a": "1accb591-63ca-462d-8bd8-83be3cb91df2",
+      "img_b": "36a9f078-981f-47fd-87eb-e8be3ac35082"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0037",
+      "img_a": "0edcf2dd-71fe-4108-9303-24d51b4faf72",
+      "img_b": "b3332044-d191-4d1d-8cca-b11c30c79fa8"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0080",
+      "img_a": "881171f8-f1ea-4740-89f2-52fbc63fc2d2",
+      "img_b": "b852140e-62d4-4ddb-b344-bc694bf9f167"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0014",
+      "img_a": "001031d9-f904-4a23-b3e5-2c088acd19c6",
+      "img_b": "d6931240-6770-4832-a4b8-4a47dd51c0ac"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0038",
+      "img_a": "6ca7f663-f2ea-467c-baeb-7662614b3484",
+      "img_b": "8a5bf4fb-a18a-4dd3-b611-10ef3cc79b19"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0047",
+      "img_a": "36bd8ee6-cfb2-48ae-a57d-dcea7ba8deec",
+      "img_b": "db67501e-2171-42de-8dcc-8a3373055c9d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0117",
+      "img_a": "6ec8cf52-32f7-4995-91d2-07b4d6bd9d1f",
+      "img_b": "a77b32f6-1999-4cc6-8a0d-1ef7e53850f0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0071",
+      "img_a": "12fd0651-0275-4d15-8868-35ba85ea70f0",
+      "img_b": "81a51c71-28ab-4a62-bb1b-458117d8234c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0020",
+      "img_a": "16939adb-3468-4e45-9b87-0ec9a8b0f2ea",
+      "img_b": "c3a6ca22-c09b-4be0-a59d-e52718fbb645"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0023",
+      "img_a": "3eb19434-abba-4221-bc02-545d97b9a093",
+      "img_b": "41ad1f3d-60ec-425e-aa10-5833893049e1"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0033",
+      "img_a": "16d8d1b9-1430-4043-acb3-d3938a354028",
+      "img_b": "5aa43eef-1877-40eb-ba8c-6001452f7d89"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0076",
+      "img_a": "842eb0e1-5f81-4167-8e37-66d8dd5355bf",
+      "img_b": "c510db11-bc09-47e0-b144-a70a96b8d7bc"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0018",
+      "img_a": "6982a34e-4c06-48f9-90e0-2f86551bd9cd",
+      "img_b": "89821e35-22be-4f81-9aca-15a5192a5c6d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0045",
+      "img_a": "3c329c7a-1dcf-41c6-a3ab-1db886e8ebd8",
+      "img_b": "c32611c5-e546-4021-b244-4a6d0503787c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0048",
+      "img_a": "3a9196af-16e0-4a6a-95e4-426614770eb2",
+      "img_b": "433c5421-aff0-4b35-b520-1540c9efafe0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0066",
+      "img_a": "3f2b878e-9e3b-410b-a739-b43d81b98692",
+      "img_b": "6a82ef54-9e27-4c55-afba-47298ad088c9"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0149",
+      "img_a": "a4a28a4f-9496-430c-8cc1-cff2b44ac359",
+      "img_b": "ae6a227c-27d7-48f1-b424-ba091d4c1c08"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0106",
+      "img_a": "9960c058-8c83-46c9-b311-5dd7e927eb34",
+      "img_b": "af169d21-1c39-445e-82d8-5035182a3a8c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0032",
+      "img_a": "3f30761d-5615-4039-a155-0fd26f461742",
+      "img_b": "c361c9ca-75e4-438b-a021-3c3d4af33a83"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0032",
+      "img_a": "08f9a388-c195-4b33-8acd-e05d4da14585",
+      "img_b": "f7f3e746-b2d6-47e8-87fd-e7d9db9b1836"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0097",
+      "img_a": "3e8eea71-b36a-49a9-8fbc-47749ee2c641",
+      "img_b": "5c643f67-e321-4f90-bcd0-58c4517561a9"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0042",
+      "img_a": "caa5f43e-2050-41a6-b0d5-2775d1fa6cb2",
+      "img_b": "cd0ae273-2dc6-4093-975c-b33e8982e441"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0046",
+      "img_a": "24bc6cbc-3ed9-455a-8fbf-f106ce3e1e59",
+      "img_b": "beb63eac-b9ba-40b5-89b1-8aed84ab43b6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0013",
+      "img_a": "709f9796-ee68-4825-9bc0-21cf7b2ccdf9",
+      "img_b": "97cd19cb-73b1-47df-b60f-380d44fc0ec9"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0093",
+      "img_a": "c89e8310-dc56-4606-ba30-126e1f5f13f5",
+      "img_b": "e5bff349-8b02-4c62-8c64-b32344fa690c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0101",
+      "img_a": "bd56f37d-5561-40f9-bd09-1363786eab67",
+      "img_b": "e6dfc127-5e23-4a60-b784-efa008f59587"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0093",
+      "img_a": "a6f211a6-43f4-4f15-aa2a-cf72fb29bd3b",
+      "img_b": "f26e5df0-bd0d-4d54-86b6-ea40ca0952a3"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0098",
+      "img_a": "1ae12f84-02bb-426f-84b1-81a6c552ce4e",
+      "img_b": "ba30b9a4-bebd-4196-a972-e7178508b55e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0145",
+      "img_a": "bfd06e37-e927-4000-88f6-e84dd8744cee",
+      "img_b": "c3678e72-ceb4-42d0-8e44-5a4de7ebfccb"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0100",
+      "img_a": "8f460d7d-164d-4f3e-b3eb-1c9f0c43b49e",
+      "img_b": "f87332a3-9e9b-4405-bcb2-d52652adbaba"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0093",
+      "img_a": "1889dd53-607f-4897-9be6-b2a5c078d6b3",
+      "img_b": "5774a68f-e370-4522-a1c2-cc03e2bfb3b6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0060",
+      "img_a": "b915ae1a-346d-4e9f-b1fd-a72e0a78a864",
+      "img_b": "e34cceab-c358-4257-8fcc-4ec1e7d7de36"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0025",
+      "img_a": "72a2d10b-cc88-433c-b988-8013f7530d99",
+      "img_b": "c3bef210-65b4-4bb1-bfa1-15ae213bfa8e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0081",
+      "img_a": "6a97ec99-92f5-4989-a29c-30bdcf595eed",
+      "img_b": "ab6c8c45-7aad-43f3-9b5c-49cfad1dc0f6"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0058",
+      "img_a": "1b4ccf65-5872-4694-b441-599471b7794a",
+      "img_b": "3208e231-f146-41b6-b726-1d4267728342"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0022",
+      "img_a": "3f5d46e2-0430-450d-ad40-6b905b283b5e",
+      "img_b": "565ebdfa-d002-4503-a1fe-855657522eb8"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0027",
+      "img_a": "3ea67d3a-90be-4e77-a745-a9e323189097",
+      "img_b": "e0a1ffef-682a-4d15-a232-46439d4e4d9c"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0041",
+      "img_a": "5d76b90a-e59d-4031-a49a-fca0f14aef78",
+      "img_b": "e37f89d4-3cdd-41af-8a07-3238b93230ce"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0003",
+      "img_a": "359355a8-5981-406a-a8c3-3dcfdde9169e",
+      "img_b": "c3a9ec26-c2c0-4c78-b52e-ed023bf16b3d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0056",
+      "img_a": "32ceee8d-3208-4abc-b329-55f7d2264398",
+      "img_b": "fba69c73-b836-4af1-8c84-4526ee8fdde3"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0097",
+      "img_a": "1fd15b31-7b21-483d-bbef-e9893d6a051b",
+      "img_b": "22c13a41-b046-441e-adbf-ed77104b6249"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0078",
+      "img_a": "b11a86fc-8db1-4a1e-90f5-8c07ab29cd99",
+      "img_b": "b3e8a708-d8e1-434e-92ca-5d5e79aca86e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0060",
+      "img_a": "0bf1767e-263b-443d-935f-489fe858922b",
+      "img_b": "acee926a-5141-461f-b0c7-edbbf8bf51c8"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0042",
+      "img_a": "9e0e05ef-1c6a-4883-957e-f36f5c59b9ad",
+      "img_b": "b261b9bd-4ff0-4fb9-a1f4-c7d44a2e45c9"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0047",
+      "img_a": "0409b97f-7673-42e2-9943-0656c6aaca69",
+      "img_b": "11a41e42-fdb4-4216-9e04-d4914fe2186e"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0105",
+      "img_a": "0ebc8268-df3d-45d8-8ee7-b34880c62830",
+      "img_b": "7d6b6af5-80ec-48c7-8efd-c11183e16280"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0073",
+      "img_a": "0c8b3735-25e3-4628-bb53-8c24e10eec56",
+      "img_b": "0db8b03b-efb4-4a92-9c82-39a5bfecb689"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0033",
+      "img_a": "5dd4d7bf-e9d6-4660-aa90-c405ac7dc453",
+      "img_b": "b2fca33f-a7d4-4a8e-a6fe-2fcc48b7d1d9"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0148",
+      "img_a": "398cd60c-17b9-44bc-8547-5cb6b6dad714",
+      "img_b": "828bb06d-7e5e-487c-833e-110be1a4b7d0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0026",
+      "img_a": "1f7a3519-99e6-4466-9859-5e628bebff73",
+      "img_b": "35bdb4ca-55d0-4d4c-b2e6-ea721f24d985"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0044",
+      "img_a": "4206173d-0db2-4f32-80fb-0bd99d5532e1",
+      "img_b": "bf19620d-8c98-4295-9c6d-907b059377ed"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0070",
+      "img_a": "3de7efd4-d074-4fee-95d7-4718e4d7df91",
+      "img_b": "b2368b39-bba3-4458-87ed-70c19cc5917f"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0088",
+      "img_a": "00eeb3c9-a892-4fac-a67a-aaa6cc7ffd5c",
+      "img_b": "71c7d986-b660-4df2-9c2c-a346d0aa7f03"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0095",
+      "img_a": "45e92e87-9e8e-4783-ba97-c032c17864da",
+      "img_b": "b78f2713-e211-408e-a810-e0568fc0f0a0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0058",
+      "img_a": "32c39ff5-359a-4a7b-b41d-d7ad312766a3",
+      "img_b": "fd358431-c2ec-4b19-a689-b2fd369d84e1"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0106",
+      "img_a": "68ceed79-9969-4054-9631-b1c84808d6e8",
+      "img_b": "a16c339d-0eb4-4010-87a0-f422a08a00bb"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0056",
+      "img_a": "28775c77-80e8-4f8c-be85-7a44162b5c28",
+      "img_b": "adce8349-6836-4328-ab63-f356d0bbe298"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0061",
+      "img_a": "419e1001-50d6-40bb-a448-57abdb795117",
+      "img_b": "bf9254b2-2d3a-444a-8dae-a27f02b0e9ef"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0082",
+      "img_a": "b03a2f26-e8af-43ab-970f-d35b2614e268",
+      "img_b": "b5a5a9a8-9fe4-4eff-8ebb-9da7b9cb014d"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0016",
+      "img_a": "74075cca-a426-4710-92de-e23aa74b76ac",
+      "img_b": "f854d6cf-8297-4894-80fe-90f9a11d0cb0"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0089",
+      "img_a": "376a6f4e-a470-48e7-9092-b6179f296e46",
+      "img_b": "b21e0de5-4fee-4584-9ee1-31af96400c21"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0105",
+      "img_a": "8615728f-3449-4e56-aa8f-cc4e2e2aef5c",
+      "img_b": "d9c868ad-52d6-4d3d-9b2b-05534e1cee81"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0086",
+      "img_a": "3247efbe-0804-4aa6-865b-155e6b9bbb86",
+      "img_b": "ee373825-44f6-45ca-8ec9-d2d1d9541450"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0129",
+      "img_a": "9dcc61a1-27d8-4ad3-9b8b-6af5bf82b588",
+      "img_b": "fdfc11cc-75d9-4ab7-a40c-e3576cec8883"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0091",
+      "img_a": "b87a9ec5-6c95-42ac-82d8-af66a712ff60",
+      "img_b": "c3985003-dd35-42c2-9a6d-c9372742eac2"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E20_39_0004",
+      "img_a": "6f47bae9-705f-41c8-8a28-d5cf88927b0e",
+      "img_b": "787fe62b-0e2b-481a-b1f3-2a3f754ba7dd"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E40_59_0052",
+      "img_a": "18ce990f-bea9-4174-a6a2-8f61c4517b24",
+      "img_b": "bc6dd946-0b3f-445f-8d78-3cc39a0b14ae"
+    },
+    {
+      "pair_id": "V4_N3577_LO_PA_E60mas_0062",
+      "img_a": "2dd692a5-a60c-443e-8299-af5d03949b60",
+      "img_b": "3b4a83a5-e755-4b20-b21c-0a0424095325"
+    }
+  ],
+  "resumen": {
+    "vista": "PA",
+    "shard": "shard_0001",
+    "n_solicitados": 371,
+    "n_generados": 371,
+    "n_errores": 0,
+    "por_clase": {
+      "Lung Opacity": 371
+    },
+    "niter_medio": 292.8814016172507,
+    "frac_saturada_media": 0.0,
+    "tamano_png_bytes": 1108960
+  },
+  "versiones": {
+    "python": "3.14.7",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "opencv": "5.0.0",
+    "pot": "0.9.7.post1"
+  }
+}

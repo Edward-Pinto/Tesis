@@ -3,7 +3,8 @@
 Generación de radiografías sintéticas de tórax mediante **baricentros de Wasserstein**
 sobre distribuciones de masa, a partir del dataset **RSNA Pneumonia Detection Challenge**.
 El repositorio reúne el código, los manifiestos de pares, la configuración ganadora del
-grid search y una muestra del lote sintético generado.
+grid search y los **dos lotes sintéticos entregables v4**: 1.761 baricentros a 224×224 y
+los mismos 1.761 a 64×64, en [`lotes/`](lotes/).
 
 > **Documento principal:** [`Informe_Baricentro.md`](Informe_Baricentro.md) — metodología,
 > hiperparámetros analizados, resultados y métricas del lote.
@@ -18,34 +19,35 @@ Tesis/
 ├── Informe_Baricentro.md          # informe consolidado para el evaluador
 ├── requirements.txt
 ├── src/                           # pipelines y preprocesamiento
-│   ├── preprocessing/             # etapas 2-7, manifiestos y grid search
+│   ├── preprocessing/             # etapas 2-8, manifiestos y grid search
 │   │   ├── baricentro_pipeline/   # etapa 8a/8b (baricentro + posproceso)
 │   │   └── gridsearch/            # grillas v1-v5 y criterios de puntaje
 │   ├── pipelines/                 # pipelines históricos (Wasserstein clásico/debiased)
 │   ├── evaluation/                # conversión DICOM→PNG y métricas de calidad
 │   └── validation/                # benchmark y visualizador
-├── scripts/                       # runners del lote y de la partida v4
+├── scripts/                       # runners de lotes v3, v4 (224/64) y partida v4
 ├── docs/                          # planes de ajuste e hiperparámetros
 ├── data/processed/                # SOLO metadatos y manifiestos
-│   ├── manifiesto_pares_v2.csv
-│   ├── manifiesto_pares_v3.csv
+│   ├── manifiesto_pares_v2.csv · v3 · v4
 │   ├── manifiesto_pares_v*_reporte.json
 │   ├── manifiesto_experimento_similitud_vs_azar*.csv
 │   ├── particion.csv
 │   ├── edades_pacientes.csv
-│   └── lotes_v3_v4/
-│       ├── estado_shards.csv          # métricas por par del lote
-│       ├── registro_shard_AP.csv
-│       └── registro_shard_PA.csv
+│   └── lotes_v3_v4/               # metadatos del lote histórico v3+v4
 ├── results/
 │   ├── gridsearch/                # informes, configuraciones y resúmenes v3-v5
 │   ├── inspeccion_visual/         # estudio ciego y métricas de inspección
 │   └── manifiesto_pares_v2.md · manifiesto_pares_v3.md
-└── muestra/                       # muestra curada del lote (ver más abajo)
-    ├── muestra.csv
-    ├── imagenes/AP/               # 8 PNG (2 por rango de edad)
-    ├── imagenes/PA/               # 8 PNG
-    └── contactos/                 # hojas de contacto AP/PA
+└── lotes/                         # ENTREGABLES v4 (ver lotes/README.md)
+    ├── README.md
+    ├── manifiesto_lotes.json
+    ├── resumen_lotes.csv
+    ├── checksums_sha256.csv
+    ├── reporte_verificacion.json
+    ├── config/                    # configuración ganadora v4 (AP/PA)
+    ├── scripts/verificar_lotes.py
+    ├── lotes_v4/                  # 224×224: 1.390 PNG+NPY AP, 371 PA
+    └── lotes_v4_64px/             # 64×64: mismos pares, otra resolución
 ```
 
 ### Lo que **no** se versiona
@@ -53,13 +55,15 @@ Tesis/
 Por tamaño, quedan fuera de Git:
 
 - `data/raw/` (DICOM originales de RSNA) y `data/processed/Final_preprocessed/`
-  (92.285 distribuciones `.npy` de las etapas 2-7).
-- El lote sintético completo: **5.000 PNG + 5.000 `.npy`** (~119 MB solo en imágenes).
-  En el repo va únicamente la muestra curada de `muestra/`.
+  (92.285 distribuciones `.npy` de las etapas 2-7), incluida la variante
+  `Final_preprocessed_64px/`.
+- El lote histórico `lotes_v3_v4` completo: **5.000 PNG + 5.000 `.npy`**. En el repo va
+  únicamente su registro de metadatos en `data/processed/lotes_v3_v4/`.
 - `embeddings_alexnet_lung_opacity.npz` (15 MB, regenerable con el código).
 - Cachés, `__pycache__`, logs de ejecución, backups y archivos comprimidos.
 
-El lote completo se distribuye por un enlace externo:
+Los **lotes entregables v4 sí están versionados** en `lotes/` (≈375 MiB + ≈34 MiB).
+El lote histórico completo se distribuye por un enlace externo:
 **<pendiente: enlace a Drive/Zenodo/GitHub Release del lote `lotes_v3_v4`>**.
 
 ---
@@ -115,8 +119,14 @@ python src/preprocessing/gridsearch/gridsearch_preprocesamiento.py \
   --partir-de results/gridsearch/v4_partida/PA.json \
   --salida results/gridsearch/v4_PA
 
-# 4. Lote sintético v3 + configuración v4
+# 4. Lote histórico v3 + configuración v4 (5.000 pares, no versionado)
 bash scripts/run_lotes_v3_v4.sh
+
+# 5. Lotes entregables v4 (1.761 pares cada uno, versionados en lotes/)
+#    5a. 224×224
+bash scripts/run_lotes_v4.sh
+#    5b. 64×64 (prepara paso 7 a 64 px y genera AP/PA)
+python scripts/run_lotes_v4_64px.py
 ```
 
 Las rutas de los scripts están ancladas a la raíz del proyecto, así que funcionan desde
@@ -153,31 +163,52 @@ cualquier carpeta de trabajo.
 
 Todas las salidas son 224×224, con `suma_bary = 1,0`. Duración total ≈ 5 h 37 min
 (GPU GTX 1650). El detalle de métricas (nitidez, saturación, iteraciones Sinkhorn y
-distribución por edad/nivel) está en `Informe_Baricentro.md` §6.
+distribución por edad/nivel) está en `Informe_Baricentro.md` §6. Este lote histórico
+**no** está versionado; ver el enlace externo en la sección anterior.
+
+### Lotes entregables v4 (versionados)
+
+| Lote | Vista | Pares | Errores | PNG | NPY | Resolución |
+|:---|:---|---:|---:|---:|---:|:---:|
+| `lotes/lotes_v4` | AP | 1.390 | 0 | 1.390 | 1.390 | 224×224 |
+| `lotes/lotes_v4` | PA | 371 | 0 | 371 | 371 | 224×224 |
+| `lotes/lotes_v4_64px` | AP | 1.390 | 0 | 1.390 | 1.390 | 64×64 |
+| `lotes/lotes_v4_64px` | PA | 371 | 0 | 371 | 371 | 64×64 |
+
+Ambos lotes usan el **mismo manifiesto** (`manifiesto_pares_v4.csv`, 1.761 pares) y la
+misma configuración 8a/8b; solo cambia la resolución de las distribuciones de entrada.
+Todas las filas de ambos registros están en `estado = ok` y todos los NPY suman 1,0.
+Guía completa, formatos y verificación: [`lotes/README.md`](lotes/README.md).
 
 ---
 
-## Muestra visual
+## Verificación de los entregables
 
-`muestra/` contiene una selección reproducible del lote:
+Los lotes incluyen un verificador que no requiere GPU ni el dataset original:
 
-- **16 PNG** (2 por vista × 4 rangos de edad; uno del nivel 500 y otro del 1000).
-- **`muestra.csv`** con la trazabilidad de cada archivo: `pair_id`, nivel, iteraciones
-  de Sinkhorn, saturación y configuración (`reg`, CLAHE).
-- **Hojas de contacto** AP/PA con 30 baricentros cada una, para inspección visual rápida.
+```bash
+python lotes/scripts/verificar_lotes.py --resumen --checksums --verificar-checksums
+```
 
-La muestra no reemplaza al lote completo; solo permite verificar formato, calidad y
-correspondencia con las métricas reportadas.
+Comprueba la correspondencia 1:1 entre registro, PNG y NPY, la resolución de las
+imágenes, `shape`/`dtype`/suma de las distribuciones y los SHA-256 publicados en
+`lotes/checksums_sha256.csv`.
 
 ---
 
 ## Trazabilidad
 
+- Los **lotes entregables v4** viven en `lotes/` con su propio `README.md`,
+  `manifiesto_lotes.json`, `resumen_lotes.csv`, `reporte_verificacion.json` y
+  `checksums_sha256.csv`. Sus registros (`estado_shards.csv`) conservan las rutas
+  originales de generación (`data/processed/lotes_v4/...` y
+  `data/processed/lotes_v4_64px/...`); en el repositorio el contenido está bajo
+  `lotes/<lote>/...` y **el nombre de archivo coincide exactamente**.
 - `data/processed/lotes_v3_v4/estado_shards.csv` conserva las rutas originales de las
-  imágenes (`data/processed/lotes_v3_v4/...`) aunque el lote completo no esté en el repo;
-  el nombre de archivo coincide con el de `muestra/imagenes/`.
+  imágenes del lote histórico (`data/processed/lotes_v3_v4/...`) aunque ese lote no esté
+  en el repo.
 - Las configuraciones exactas de cada corrida están en `results/gridsearch/v4_*/mejores_parametros.json`
-  y `configs.json`.
+  y `configs.json`, con copia en `lotes/config/`.
 - Los informes metodológicos están en `docs/` y `results/gridsearch/*.md`.
 
 ---
@@ -185,5 +216,5 @@ correspondencia con las métricas reportadas.
 ## Uso académico
 
 Proyecto de tesis. Los datos de RSNA se rigen por su licencia original de Kaggle; este
-repositorio solo incluye código, metadatos y una muestra sintética reducida con fines
-de revisión.
+repositorio incluye código, metadatos y los lotes sintéticos v4 (224×224 y 64×64) con
+fines de evaluación académica.
