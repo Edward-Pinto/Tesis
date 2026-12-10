@@ -1,0 +1,191 @@
+{
+  "esquema": "lotes_entrega_v4/1.0",
+  "generado": "2026-12-09",
+  "proyecto": "Tesis — Baricentros de Wasserstein para imágenes sintéticas de tórax",
+  "repositorio": "https://github.com/Edward-Pinto/Tesis",
+  "dataset_fuente": "RSNA Pneumonia Detection Challenge (clase Lung Opacity, split train)",
+  "descripcion": "Dos lotes entregables generados con la configuración ganadora v4: 1761 baricentros de Wasserstein por lote (1390 AP + 371 PA), a 224x224 y 64x64. Ambos lotes usan exactamente el mismo manifiesto de pares y la misma configuración 8a/8b; solo cambia la resolución de las distribuciones de entrada.",
+  "manifiesto_fuente": {
+    "ruta": "data/processed/manifiesto_pares_v4.csv",
+    "reporte": "data/processed/manifiesto_pares_v4_reporte.json",
+    "pares": 1761,
+    "sha256": "2cb121b2d5b651afe36d10b5232b6ec5154651749f33935f28a3635f674421bb",
+    "semilla_pares": 42,
+    "esquema": "similitud",
+    "clase": "Lung Opacity",
+    "peso_min": 0.2,
+    "emparejamiento": "matching disjunto voraz por similitud AlexNet; cada imagen participa como máximo una vez",
+    "por_vista": {
+      "AP": 1390,
+      "PA": 371
+    }
+  },
+  "configuracion_8a_8b": {
+    "AP": {
+      "reg": 0.002,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 1.5,
+      "clahe_grid": 4
+    },
+    "PA": {
+      "reg": 0.003,
+      "metodo": "sinkhorn",
+      "variante_bary": "debiased",
+      "tamano_grupo": 2,
+      "pesos": "aleatorios",
+      "peso_min": 0.2,
+      "stop_thr": 0.0001,
+      "num_iter_max": 200000,
+      "escala_salida": "suma_pre",
+      "percentil_escala": 99.5,
+      "clahe_clip": 0.5,
+      "clahe_grid": 4
+    },
+    "archivos": [
+      "lotes/config/v4_AP_mejores_parametros.json",
+      "lotes/config/v4_PA_mejores_parametros.json",
+      "lotes/config/v4_partida_AP.json",
+      "lotes/config/v4_partida_PA.json"
+    ],
+    "fuente": "results/gridsearch/v4_AP y results/gridsearch/v4_PA"
+  },
+  "estructura": {
+    "patron": "lotes/<lote>/<VISTA>/<shard>/",
+    "contenido_shard": {
+      "imagenes": "un PNG por par (imagen sintética postprocesada)",
+      "baricentros_npy": "un NPY float32 por par (distribución de masa del baricentro, suma 1.0)",
+      "registro_shard.csv": "registro de pares procesados en el shard",
+      "registro_shard.json": "parámetros completos y trazabilidad de los pares"
+    },
+    "registro_global": "lotes/<lote>/estado_shards.csv",
+    "nota_rutas_csv": "Las columnas archivo_imagen y archivo_npy conservan las rutas originales data/processed/<lote>/...; en esta entrega el contenido está archivado bajo lotes/<lote>/... y el nombre de archivo coincide exactamente."
+  },
+  "lotes": [
+    {
+      "id": "v4-224",
+      "carpeta": "lotes_v4",
+      "resolucion": 224,
+      "formato_imagen": "PNG RGB 224x224",
+      "formato_npy": "float32 (224, 224), suma 1.0",
+      "pares": 1761,
+      "por_vista": {
+        "AP": 1390,
+        "PA": 371
+      },
+      "archivos": {
+        "png": 1761,
+        "npy": 1761,
+        "csv": 3,
+        "json": 2
+      },
+      "bytes": 393342955,
+      "bytes_mib": 375.12,
+      "estado": "ok",
+      "errores": 0,
+      "fecha_inicio": "2026-12-09T11:56:13",
+      "fecha_fin": "2026-12-09T13:49:17",
+      "niter_min": 109,
+      "niter_max": 499,
+      "niter_media": 328.0,
+      "frac_saturada_max": 0.001016,
+      "suma_bary": 1.0,
+      "generacion": {
+        "script": "scripts/run_lotes_v4.sh",
+        "paso_8": "src/preprocessing/generar_sinteticas_lotes.py",
+        "entrada": "data/processed/Final_preprocessed/step_7/{gamma|invertida}/<VISTA>/datos",
+        "salida_original": "data/processed/lotes_v4"
+      }
+    },
+    {
+      "id": "v4-64",
+      "carpeta": "lotes_v4_64px",
+      "resolucion": 64,
+      "formato_imagen": "PNG RGB 64x64",
+      "formato_npy": "float32 (64, 64), suma 1.0",
+      "pares": 1761,
+      "por_vista": {
+        "AP": 1390,
+        "PA": 371
+      },
+      "archivos": {
+        "png": 1761,
+        "npy": 1761,
+        "csv": 3,
+        "json": 2
+      },
+      "bytes": 35441432,
+      "bytes_mib": 33.8,
+      "estado": "ok",
+      "errores": 0,
+      "fecha_inicio": "2026-12-09T19:26:37",
+      "fecha_fin": "2026-12-09T19:59:28",
+      "niter_min": 109,
+      "niter_max": 499,
+      "niter_media": 333.1,
+      "frac_saturada_max": 0.0,
+      "suma_bary": 1.0,
+      "generacion": {
+        "script": "scripts/run_lotes_v4_64px.py",
+        "paso_7": "scripts/preparar_paso7_64px.py",
+        "paso_8": "scripts/generar_sinteticas_lotes_64px.py",
+        "entrada": "data/processed/Final_preprocessed_64px/step_7/{gamma|invertida}/<VISTA>/datos",
+        "salida_original": "data/processed/lotes_v4_64px"
+      }
+    }
+  ],
+  "distribucion_pares": {
+    "por_vista": {
+      "AP": 1390,
+      "PA": 371
+    },
+    "por_vista_y_nivel_n": {
+      "AP": {
+        "500": 26,
+        "1000": 80,
+        "3577": 1284
+      },
+      "PA": {
+        "500": 5,
+        "1000": 23,
+        "3577": 343
+      }
+    },
+    "por_vista_y_grupo_edad": {
+      "AP": {
+        "0-19": 114,
+        "20-39": 391,
+        "40-59": 590,
+        "60+": 295
+      },
+      "PA": {
+        "0-19": 0,
+        "20-39": 106,
+        "40-59": 159,
+        "60+": 106
+      }
+    }
+  },
+  "integridad": {
+    "verificador": "lotes/scripts/verificar_lotes.py",
+    "comando": "python lotes/scripts/verificar_lotes.py --resumen --checksums --verificar-checksums",
+    "reporte": "lotes/reporte_verificacion.json",
+    "resumen_csv": "lotes/resumen_lotes.csv",
+    "checksums": "lotes/checksums_sha256.csv",
+    "comprobaciones": [
+      "un PNG y un NPY por cada pair_id del estado_shards.csv",
+      "sin archivos faltantes ni sobrantes",
+      "PNG con la resolución esperada",
+      "NPY float32 con shape (resolución, resolución) y suma 1.0",
+      "todas las filas del registro en estado ok",
+      "SHA-256 de todos los archivos de la entrega"
+    ]
+  }
+}

@@ -1,0 +1,634 @@
+{
+  "generado": "2026-12-08T18:13:21",
+  "duracion_s": 98.6,
+  "version": 4,
+  "config": {
+    "clase": "Lung Opacity",
+    "niveles": [
+      100,
+      500,
+      1000,
+      3577
+    ],
+    "proporcion": "1:1",
+    "factor_pares_por_imagen": 1,
+    "pares_por_imagen": 1,
+    "semilla": 42,
+    "esquema": "similitud",
+    "peso_min": 0.2,
+    "intervalos": [
+      "0-19",
+      "20-39",
+      "40-59",
+      "60+"
+    ],
+    "emparejamiento": "matching disjunto voraz por similitud (AlexNet coseno); cada imagen max 1 vez",
+    "similitud_fuentes": "SSIM entre las distribuciones .npy de las fuentes (min-max, data_range=1)",
+    "fuente_imagenes": {
+      "AP": "E:\\Tesis\\data\\processed\\Final_preprocessed\\step_7\\gamma\\AP\\datos",
+      "PA": "E:\\Tesis\\data\\processed\\Final_preprocessed\\step_7\\invertida\\PA\\datos"
+    },
+    "embeddings": {
+      "modelo": "torchvision.models.alexnet",
+      "pesos": "AlexNet_Weights.DEFAULT (alexnet-owt-7be5be79.pth)",
+      "capa": "classifier[0:2] -> 4096",
+      "entrada": "masa_a_intensidad(suma_pre)+CLAHE por vista, 224x224, RGB, normalizacion ImageNet",
+      "variante_por_vista": {
+        "AP": "gamma",
+        "PA": "invertida"
+      },
+      "clahe_por_vista": {
+        "AP": [
+          1.5,
+          4
+        ],
+        "PA": [
+          0.5,
+          4
+        ]
+      }
+    }
+  },
+  "base": {
+    "imagenes_elegibles": 3577,
+    "sin_npy": 0,
+    "por_vista": {
+      "AP": 2780,
+      "PA": 797
+    },
+    "por_edad": {
+      "0-19": 281,
+      "20-39": 995,
+      "40-59": 1499,
+      "60+": 802
+    },
+    "por_nivel": {
+      "100": 100,
+      "500": 500,
+      "1000": 1000,
+      "3577": 3577
+    }
+  },
+  "resumen": {
+    "pares": 1761,
+    "por_nivel": [
+      {
+        "nivel_n": 100,
+        "pares": 0,
+        "pares_acumulados": 0,
+        "imagenes_elegibles": 100,
+        "por_vista": {
+          "AP": 0,
+          "PA": 0
+        },
+        "por_edad": {
+          "0-19": 0,
+          "20-39": 0,
+          "40-59": 0,
+          "60+": 0
+        }
+      },
+      {
+        "nivel_n": 500,
+        "pares": 31,
+        "pares_acumulados": 31,
+        "imagenes_elegibles": 500,
+        "por_vista": {
+          "AP": 26,
+          "PA": 5
+        },
+        "por_edad": {
+          "0-19": 1,
+          "20-39": 9,
+          "40-59": 13,
+          "60+": 8
+        }
+      },
+      {
+        "nivel_n": 1000,
+        "pares": 103,
+        "pares_acumulados": 134,
+        "imagenes_elegibles": 1000,
+        "por_vista": {
+          "AP": 80,
+          "PA": 23
+        },
+        "por_edad": {
+          "0-19": 6,
+          "20-39": 30,
+          "40-59": 39,
+          "60+": 28
+        }
+      },
+      {
+        "nivel_n": 3577,
+        "pares": 1627,
+        "pares_acumulados": 1761,
+        "imagenes_elegibles": 3577,
+        "por_vista": {
+          "AP": 1284,
+          "PA": 343
+        },
+        "por_edad": {
+          "0-19": 107,
+          "20-39": 458,
+          "40-59": 697,
+          "60+": 365
+        }
+      }
+    ],
+    "por_celda": [
+      {
+        "nivel_n": 500,
+        "vista": "AP",
+        "grupo_edad": "0-19",
+        "pares": 1,
+        "rango_max": 422,
+        "sim_emb_media": 0.9469,
+        "sim_ssim_media": 0.6641
+      },
+      {
+        "nivel_n": 500,
+        "vista": "AP",
+        "grupo_edad": "20-39",
+        "pares": 9,
+        "rango_max": 490,
+        "sim_emb_media": 0.9725,
+        "sim_ssim_media": 0.7888
+      },
+      {
+        "nivel_n": 500,
+        "vista": "AP",
+        "grupo_edad": "40-59",
+        "pares": 10,
+        "rango_max": 429,
+        "sim_emb_media": 0.9784,
+        "sim_ssim_media": 0.8599
+      },
+      {
+        "nivel_n": 500,
+        "vista": "AP",
+        "grupo_edad": "60+",
+        "pares": 6,
+        "rango_max": 470,
+        "sim_emb_media": 0.9767,
+        "sim_ssim_media": 0.8533
+      },
+      {
+        "nivel_n": 500,
+        "vista": "PA",
+        "grupo_edad": "40-59",
+        "pares": 3,
+        "rango_max": 451,
+        "sim_emb_media": 0.9578,
+        "sim_ssim_media": 0.6932
+      },
+      {
+        "nivel_n": 500,
+        "vista": "PA",
+        "grupo_edad": "60+",
+        "pares": 2,
+        "rango_max": 267,
+        "sim_emb_media": 0.9786,
+        "sim_ssim_media": 0.7353
+      },
+      {
+        "nivel_n": 1000,
+        "vista": "AP",
+        "grupo_edad": "0-19",
+        "pares": 6,
+        "rango_max": 991,
+        "sim_emb_media": 0.9638,
+        "sim_ssim_media": 0.7845
+      },
+      {
+        "nivel_n": 1000,
+        "vista": "AP",
+        "grupo_edad": "20-39",
+        "pares": 20,
+        "rango_max": 987,
+        "sim_emb_media": 0.9639,
+        "sim_ssim_media": 0.7865
+      },
+      {
+        "nivel_n": 1000,
+        "vista": "AP",
+        "grupo_edad": "40-59",
+        "pares": 33,
+        "rango_max": 997,
+        "sim_emb_media": 0.9682,
+        "sim_ssim_media": 0.8281
+      },
+      {
+        "nivel_n": 1000,
+        "vista": "AP",
+        "grupo_edad": "60+",
+        "pares": 21,
+        "rango_max": 972,
+        "sim_emb_media": 0.971,
+        "sim_ssim_media": 0.8148
+      },
+      {
+        "nivel_n": 1000,
+        "vista": "PA",
+        "grupo_edad": "20-39",
+        "pares": 10,
+        "rango_max": 998,
+        "sim_emb_media": 0.9724,
+        "sim_ssim_media": 0.6733
+      },
+      {
+        "nivel_n": 1000,
+        "vista": "PA",
+        "grupo_edad": "40-59",
+        "pares": 6,
+        "rango_max": 975,
+        "sim_emb_media": 0.9745,
+        "sim_ssim_media": 0.6611
+      },
+      {
+        "nivel_n": 1000,
+        "vista": "PA",
+        "grupo_edad": "60+",
+        "pares": 7,
+        "rango_max": 828,
+        "sim_emb_media": 0.97,
+        "sim_ssim_media": 0.6466
+      },
+      {
+        "nivel_n": 3577,
+        "vista": "AP",
+        "grupo_edad": "0-19",
+        "pares": 107,
+        "rango_max": 3567,
+        "sim_emb_media": 0.9553,
+        "sim_ssim_media": 0.7371
+      },
+      {
+        "nivel_n": 3577,
+        "vista": "AP",
+        "grupo_edad": "20-39",
+        "pares": 362,
+        "rango_max": 3577,
+        "sim_emb_media": 0.9708,
+        "sim_ssim_media": 0.8127
+      },
+      {
+        "nivel_n": 3577,
+        "vista": "AP",
+        "grupo_edad": "40-59",
+        "pares": 547,
+        "rango_max": 3574,
+        "sim_emb_media": 0.9754,
+        "sim_ssim_media": 0.8332
+      },
+      {
+        "nivel_n": 3577,
+        "vista": "AP",
+        "grupo_edad": "60+",
+        "pares": 268,
+        "rango_max": 3573,
+        "sim_emb_media": 0.9727,
+        "sim_ssim_media": 0.8172
+      },
+      {
+        "nivel_n": 3577,
+        "vista": "PA",
+        "grupo_edad": "20-39",
+        "pares": 96,
+        "rango_max": 3547,
+        "sim_emb_media": 0.9685,
+        "sim_ssim_media": 0.6609
+      },
+      {
+        "nivel_n": 3577,
+        "vista": "PA",
+        "grupo_edad": "40-59",
+        "pares": 150,
+        "rango_max": 3558,
+        "sim_emb_media": 0.9714,
+        "sim_ssim_media": 0.6744
+      },
+      {
+        "nivel_n": 3577,
+        "vista": "PA",
+        "grupo_edad": "60+",
+        "pares": 97,
+        "rango_max": 3576,
+        "sim_emb_media": 0.9692,
+        "sim_ssim_media": 0.662
+      }
+    ],
+    "imagenes_usadas": 3522,
+    "max_participaciones_imagen": 1,
+    "similitud_embedding_global": {
+      "n": 1761,
+      "media": 0.9713,
+      "ic95": [
+        0.9706,
+        0.9721
+      ]
+    },
+    "similitud_fuentes_global": {
+      "n": 1761,
+      "media": 0.7846,
+      "ic95": [
+        0.7799,
+        0.7893
+      ]
+    },
+    "similitud_embedding_por_nivel": {
+      "100": null,
+      "500": {
+        "n": 31,
+        "media": 0.9733,
+        "ic95": [
+          0.9669,
+          0.9784
+        ]
+      },
+      "1000": {
+        "n": 103,
+        "media": 0.9686,
+        "ic95": [
+          0.9626,
+          0.9728
+        ]
+      },
+      "3577": {
+        "n": 1627,
+        "media": 0.9715,
+        "ic95": [
+          0.9707,
+          0.9722
+        ]
+      }
+    }
+  },
+  "cupos": [
+    {
+      "nivel_n": 3577,
+      "vista": "AP",
+      "grupo_edad": "0-19",
+      "imagenes": 228,
+      "objetivo_acumulado": 114,
+      "pares_previos": 0,
+      "cupo": 114,
+      "cupo_efectivo": 114,
+      "pares_generados": 114,
+      "deficit": 0,
+      "max_pares": 25878,
+      "similitud_media": 0.9557
+    },
+    {
+      "nivel_n": 3577,
+      "vista": "AP",
+      "grupo_edad": "20-39",
+      "imagenes": 782,
+      "objetivo_acumulado": 391,
+      "pares_previos": 0,
+      "cupo": 391,
+      "cupo_efectivo": 391,
+      "pares_generados": 391,
+      "deficit": 0,
+      "max_pares": 305371,
+      "similitud_media": 0.9705
+    },
+    {
+      "nivel_n": 3577,
+      "vista": "AP",
+      "grupo_edad": "40-59",
+      "imagenes": 1180,
+      "objetivo_acumulado": 590,
+      "pares_previos": 0,
+      "cupo": 590,
+      "cupo_efectivo": 590,
+      "pares_generados": 590,
+      "deficit": 0,
+      "max_pares": 695610,
+      "similitud_media": 0.975
+    },
+    {
+      "nivel_n": 3577,
+      "vista": "AP",
+      "grupo_edad": "60+",
+      "imagenes": 590,
+      "objetivo_acumulado": 295,
+      "pares_previos": 0,
+      "cupo": 295,
+      "cupo_efectivo": 295,
+      "pares_generados": 295,
+      "deficit": 0,
+      "max_pares": 173755,
+      "similitud_media": 0.9727
+    },
+    {
+      "nivel_n": 3577,
+      "vista": "PA",
+      "grupo_edad": "0-19",
+      "imagenes": 53,
+      "objetivo_acumulado": 0,
+      "pares_previos": 0,
+      "cupo": 26,
+      "cupo_efectivo": 0,
+      "pares_generados": 0,
+      "deficit": 0,
+      "max_pares": 1378,
+      "similitud_media": null
+    },
+    {
+      "nivel_n": 3577,
+      "vista": "PA",
+      "grupo_edad": "20-39",
+      "imagenes": 213,
+      "objetivo_acumulado": 106,
+      "pares_previos": 0,
+      "cupo": 106,
+      "cupo_efectivo": 106,
+      "pares_generados": 106,
+      "deficit": 0,
+      "max_pares": 22578,
+      "similitud_media": 0.9689
+    },
+    {
+      "nivel_n": 3577,
+      "vista": "PA",
+      "grupo_edad": "40-59",
+      "imagenes": 319,
+      "objetivo_acumulado": 159,
+      "pares_previos": 0,
+      "cupo": 159,
+      "cupo_efectivo": 159,
+      "pares_generados": 159,
+      "deficit": 0,
+      "max_pares": 50721,
+      "similitud_media": 0.9712
+    },
+    {
+      "nivel_n": 3577,
+      "vista": "PA",
+      "grupo_edad": "60+",
+      "imagenes": 212,
+      "objetivo_acumulado": 106,
+      "pares_previos": 0,
+      "cupo": 106,
+      "cupo_efectivo": 106,
+      "pares_generados": 106,
+      "deficit": 0,
+      "max_pares": 22366,
+      "similitud_media": 0.9695
+    }
+  ],
+  "verificacion": {
+    "errores": [],
+    "chequeos": {
+      "pares": 1761,
+      "pair_ids_unicos": 1761,
+      "pares_unicos": 1761,
+      "niveles": [
+        500,
+        1000,
+        3577
+      ],
+      "n_errores": 0,
+      "imagenes_usadas": 3522,
+      "max_participaciones_imagen": 1,
+      "media_participaciones_imagen": 1.0,
+      "pares_por_imagen_objetivo": 1
+    }
+  },
+  "experimento": {
+    "archivo": "E:\\Tesis\\data\\processed\\manifiesto_experimento_similitud_vs_azar_v4.csv",
+    "nivel_base": 500,
+    "pares_totales": 60,
+    "n_similitud": 30,
+    "n_azar": 30,
+    "sim_emb_similitud": {
+      "n": 30,
+      "media": 0.9809,
+      "ic95": [
+        0.9781,
+        0.9833
+      ]
+    },
+    "sim_emb_azar": {
+      "n": 30,
+      "media": 0.92,
+      "ic95": [
+        0.907,
+        0.9327
+      ]
+    },
+    "ssim_similitud": {
+      "n": 30,
+      "media": 0.8198,
+      "ic95": [
+        0.7819,
+        0.8547
+      ]
+    },
+    "ssim_azar": {
+      "n": 30,
+      "media": 0.7155,
+      "ic95": [
+        0.6699,
+        0.759
+      ]
+    },
+    "celdas": {
+      "AP|0-19": 2,
+      "AP|20-39": 5,
+      "AP|40-59": 9,
+      "AP|60+": 5,
+      "PA|0-19": 2,
+      "PA|20-39": 3,
+      "PA|40-59": 2,
+      "PA|60+": 2
+    },
+    "detalle": [
+      {
+        "vista": "AP",
+        "grupo_edad": "0-19",
+        "imagenes": 29,
+        "slots": 2,
+        "similitud_sim": 0.9667,
+        "similitud_azar": 0.9031
+      },
+      {
+        "vista": "AP",
+        "grupo_edad": "20-39",
+        "imagenes": 100,
+        "slots": 5,
+        "similitud_sim": 0.9827,
+        "similitud_azar": 0.9064
+      },
+      {
+        "vista": "AP",
+        "grupo_edad": "40-59",
+        "imagenes": 179,
+        "slots": 9,
+        "similitud_sim": 0.9857,
+        "similitud_azar": 0.9142
+      },
+      {
+        "vista": "AP",
+        "grupo_edad": "60+",
+        "imagenes": 85,
+        "slots": 5,
+        "similitud_sim": 0.9849,
+        "similitud_azar": 0.9409
+      },
+      {
+        "vista": "PA",
+        "grupo_edad": "0-19",
+        "imagenes": 10,
+        "slots": 2,
+        "similitud_sim": 0.9648,
+        "similitud_azar": 0.9012
+      },
+      {
+        "vista": "PA",
+        "grupo_edad": "20-39",
+        "imagenes": 37,
+        "slots": 3,
+        "similitud_sim": 0.976,
+        "similitud_azar": 0.9301
+      },
+      {
+        "vista": "PA",
+        "grupo_edad": "40-59",
+        "imagenes": 31,
+        "slots": 2,
+        "similitud_sim": 0.9844,
+        "similitud_azar": 0.9319
+      },
+      {
+        "vista": "PA",
+        "grupo_edad": "60+",
+        "imagenes": 29,
+        "slots": 2,
+        "similitud_sim": 0.9788,
+        "similitud_azar": 0.9361
+      }
+    ],
+    "delta_sim_emb_sim_minus_azar": {
+      "n": 30,
+      "media": 0.0609,
+      "ic95": [
+        0.0485,
+        0.0738
+      ]
+    }
+  },
+  "manifiesto_anterior": {
+    "ruta": "E:\\Tesis\\data\\processed\\manifiesto_pares_v3.csv",
+    "pares": 5000,
+    "version": 3,
+    "por_nivel_clase": {
+      "100|Lung Opacity": 448,
+      "500|Lung Opacity": 2047,
+      "1000|Lung Opacity": 2505
+    }
+  },
+  "imagenes_disponibles_no_usadas": 1816
+}

@@ -1,5 +1,6 @@
 # --- Datos que NO se versionan ---
-# Lote sintético completo (5.000 PNG). En el repo va solo la muestra curada de `muestra/`.
+# Lote histórico v3+v4 (5.000 PNG). Va por enlace externo; aquí solo sus metadatos.
+# Los lotes entregables v4 (224 px y 64 px) SÍ se versionan en lotes/.
 resumen_lote_v3_v4/
 data/processed/lotes_v3_v4/AP/
 data/processed/lotes_v3_v4/PA/
