@@ -1,5 +1,5 @@
-lote,resolucion,vista,pares,png,npy,errores,niter_min,niter_max,niter_media,frac_saturada_max,suma_bary_min,suma_bary_max,bytes
-lotes_v4,224,AP,1390,1390,1390,0,109,499,328.0,0.001016,1.0,1.0,308837586
-lotes_v4,224,PA,371,371,371,0,109,499,328.0,0.001016,1.0,1.0,83132743
-lotes_v4_64px,64,AP,1390,1390,1390,0,109,499,333.1,0.0,1.0,1.0,26802495
-lotes_v4_64px,64,PA,371,371,371,0,109,499,333.1,0.0,1.0,1.0,7234912
+lote,resolucion,vista,pares,png,npy,errores,niter_min,niter_max,niter_media,frac_saturada_max,tiempo_s_min,tiempo_s_media,tiempo_s_max,tiempo_s_total,suma_bary_min,suma_bary_max,bytes
+lotes_v4,224,AP,1390,1390,1390,0,109,499,328.0,0.001016,1.35,3.8,5.61,5279.57,1.0,1.0,308837586
+lotes_v4,224,PA,371,371,371,0,109,499,328.0,0.001016,1.23,3.27,4.92,1213.87,1.0,1.0,83132743
+lotes_v4_64px,64,AP,1390,1390,1390,0,109,499,333.1,0.0,0.33,1.11,2.06,1543.43,1.0,1.0,26802495
+lotes_v4_64px,64,PA,371,371,371,0,109,499,333.1,0.0,0.43,0.96,1.57,357.11,1.0,1.0,7234912

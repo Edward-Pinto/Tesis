@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-10T01:56:17+00:00",
+  "generado": "2026-12-10T02:40:00+00:00",
   "lotes_dir": "lotes",
   "profundo": true,
   "total_pares": 3522,
@@ -33,6 +33,10 @@
       "niter_min": 109,
       "niter_max": 499,
       "niter_media": 328.0,
+      "tiempo_s_min": 1.23,
+      "tiempo_s_media": 3.69,
+      "tiempo_s_max": 5.61,
+      "tiempo_s_total": 6493.44,
       "frac_saturada_max": 0.001016,
       "suma_bary_min": 1.0,
       "suma_bary_max": 1.0,
@@ -69,6 +73,10 @@
           ],
           "bytes": 308837586,
           "errores": [],
+          "tiempo_s_min": 1.35,
+          "tiempo_s_media": 3.8,
+          "tiempo_s_max": 5.61,
+          "tiempo_s_total": 5279.57,
           "estados_csv": {
             "ok": 1390
           }
@@ -104,6 +112,10 @@
           ],
           "bytes": 83132743,
           "errores": [],
+          "tiempo_s_min": 1.23,
+          "tiempo_s_media": 3.27,
+          "tiempo_s_max": 4.92,
+          "tiempo_s_total": 1213.87,
           "estados_csv": {
             "ok": 371
           }
@@ -131,6 +143,10 @@
       "niter_min": 109,
       "niter_max": 499,
       "niter_media": 333.1,
+      "tiempo_s_min": 0.33,
+      "tiempo_s_media": 1.08,
+      "tiempo_s_max": 2.06,
+      "tiempo_s_total": 1900.54,
       "frac_saturada_max": 0.0,
       "suma_bary_min": 1.0,
       "suma_bary_max": 1.0,
@@ -167,6 +183,10 @@
           ],
           "bytes": 26802495,
           "errores": [],
+          "tiempo_s_min": 0.33,
+          "tiempo_s_media": 1.11,
+          "tiempo_s_max": 2.06,
+          "tiempo_s_total": 1543.43,
           "estados_csv": {
             "ok": 1390
           }
@@ -202,6 +222,10 @@
           ],
           "bytes": 7234912,
           "errores": [],
+          "tiempo_s_min": 0.43,
+          "tiempo_s_media": 0.96,
+          "tiempo_s_max": 1.57,
+          "tiempo_s_total": 357.11,
           "estados_csv": {
             "ok": 371
           }

@@ -178,7 +178,9 @@ distribución por edad/nivel) está en `Informe_Baricentro.md` §6. Este lote hi
 Ambos lotes usan el **mismo manifiesto** (`manifiesto_pares_v4.csv`, 1.761 pares) y la
 misma configuración 8a/8b; solo cambia la resolución de las distribuciones de entrada.
 Todas las filas de ambos registros están en `estado = ok` y todos los NPY suman 1,0.
-Guía completa, formatos y verificación: [`lotes/README.md`](lotes/README.md).
+El tiempo de solver por par quedó registrado en la columna `tiempo_s`: 3,69 s de media
+en 224 px (108,2 min en total) y 1,08 s en 64 px (31,7 min), medido solo alrededor del
+baricentro. Guía completa, formatos y verificación: [`lotes/README.md`](lotes/README.md).
 
 ---
 

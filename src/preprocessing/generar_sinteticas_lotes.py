@@ -76,7 +76,7 @@ COLUMNAS_MANIFIESTO = [
 COLUMNAS_ESTADO = [
     "pair_id", "vista", "clase", "nivel_n", "shard",
     "archivo_imagen", "archivo_npy", "reg", "clahe_clip", "clahe_grid",
-    "pesos", "suma_pre_grupo", "niter", "suma_bary", "frac_saturada",
+    "pesos", "suma_pre_grupo", "tiempo_s", "niter", "suma_bary", "frac_saturada",
     "estado", "error", "fecha",
 ]
 
@@ -275,6 +275,7 @@ def main(argv=None):
             fila = {**base,
                     "pesos": f"{pesos[0]:.6f};{pesos[1]:.6f}",
                     "suma_pre_grupo": round(suma_pre_g, 6),
+                    "tiempo_s": round(tiempo, 4),
                     "niter": niter,
                     "suma_bary": round(float(p.sum()), 9),
                     "frac_saturada": round(frac_sat, 6),
@@ -282,7 +283,8 @@ def main(argv=None):
             print(f"  {pair_id} | {fila_man['clase'][:12]:12s} | {tiempo:.2f}s "
                   f"{niter} it | nitidez {varianza_laplaciano_u8(u8):.1f}")
         except Exception as e:  # un par fallido no debe tirar el shard completo
-            fila = {**base, "pesos": "", "suma_pre_grupo": np.nan, "niter": np.nan,
+            fila = {**base, "pesos": "", "suma_pre_grupo": np.nan, "tiempo_s": np.nan,
+                    "niter": np.nan,
                     "suma_bary": np.nan, "frac_saturada": np.nan,
                     "estado": "error", "error": repr(e)}
             print(f"  {pair_id} | ERROR: {e!r}")

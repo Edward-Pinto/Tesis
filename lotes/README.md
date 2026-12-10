@@ -63,7 +63,7 @@ lotes/
 |:---|:---|:---|
 | `imagenes/<pair_id>.png` | PNG RGB | Imagen sintética postprocesada (masa → intensidad con escala `suma_pre` + CLAHE). |
 | `baricentros_npy/<pair_id>.npy` | NumPy `float32` | Distribución de masa del baricentro de Wasserstein. Shape `(224, 224)` o `(64, 64)`; suma exacta `1.0`. |
-| `estado_shards.csv` | CSV | Registro global: `pair_id`, vista, clase, nivel N, shard, rutas, `reg`, CLAHE, pesos, `niter`, `suma_bary`, saturación, estado y fecha. |
+| `estado_shards.csv` | CSV | Registro global: `pair_id`, vista, clase, nivel N, shard, rutas, `reg`, CLAHE, pesos, masa de entrada, `tiempo_s`, `niter`, `suma_bary`, saturación, estado y fecha. |
 | `registro_shard.csv` | CSV | Subconjunto del registro global correspondiente al shard. |
 | `registro_shard.json` | JSON | Parámetros completos de la corrida y lista de pares (`pair_id`, `img_a`, `img_b`). |
 
@@ -119,7 +119,8 @@ generación.
 
 El verificador recorre ambos lotes y comprueba: correspondencia 1:1 entre el registro y
 los archivos, ausencia de faltantes/sobrantes, resolución de los PNG, `shape`/`dtype`/suma
-de los NPY, estados `ok` y, opcionalmente, los SHA-256.
+de los NPY, estados `ok` y, opcionalmente, los SHA-256. Además agrega las estadísticas de
+tiempo de solver (`tiempo_s`) por vista en `resumen_lotes.csv` y en el reporte.
 
 ```bash
 # Desde la raíz del repositorio
@@ -147,13 +148,36 @@ Requisitos del verificador: Python 3.10+ y NumPy. No requiere GPU ni el dataset 
 
 ### Resumen de la verificación
 
-| Lote | Pares | PNG | NPY | Errores | `suma_bary` | `niter` mín–máx (media) | Saturación máx. |
-|:---|---:|---:|---:|---:|---:|---:|---:|
-| v4 · 224 px | 1.761 | 1.761 | 1.761 | 0 | 1,0 | 109–499 (328,0) | 0,00102 |
-| v4 · 64 px | 1.761 | 1.761 | 1.761 | 0 | 1,0 | 109–499 (333,1) | 0,00000 |
+| Lote | Pares | PNG | NPY | Errores | `suma_bary` | `niter` mín–máx (media) | `tiempo_s` medio | Saturación máx. |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| v4 · 224 px | 1.761 | 1.761 | 1.761 | 0 | 1,0 | 109–499 (328,0) | 3,69 s | 0,00102 |
+| v4 · 64 px | 1.761 | 1.761 | 1.761 | 0 | 1,0 | 109–499 (333,1) | 1,08 s | 0,00000 |
 
 Los conteos y hashes definitivos están en `reporte_verificacion.json` y
 `checksums_sha256.csv`, generados por el propio verificador.
+
+### Tiempos de generación
+
+`tiempo_s` mide **solo el solver del baricentro** (`time.perf_counter` alrededor de la
+llamada a POT, con `torch.cuda.synchronize()` antes y después en GPU). No incluye carga
+de datos, posproceso, CLAHE ni guardado de PNG/NPY, así que el tiempo de pared de cada
+corrida es mayor.
+
+| Lote | Vista | Pares | Mín. | Media | Máx. | Total |
+|:---|:---|---:|---:|---:|---:|---:|
+| v4 · 224 px | AP | 1.390 | 1,35 s | **3,80 s** | 5,61 s | 88,0 min |
+| v4 · 224 px | PA | 371 | 1,23 s | **3,27 s** | 4,92 s | 20,2 min |
+| **v4 · 224 px** | **Total** | **1.761** | — | **3,69 s** | — | **108,2 min** |
+| v4 · 64 px | AP | 1.390 | 0,33 s | **1,11 s** | 2,06 s | 25,7 min |
+| v4 · 64 px | PA | 371 | 0,43 s | **0,96 s** | 1,57 s | 6,0 min |
+| **v4 · 64 px** | **Total** | **1.761** | — | **1,08 s** | — | **31,7 min** |
+
+En las corridas originales el valor por par quedó en los logs
+(`results/lotes_v4_run.log` y `results/lotes_v4_64px_run.log`, no versionados) con dos
+decimales; de allí se incorporó a los dos registros. Los generadores ya escriben
+`tiempo_s` directamente, de modo que una corrida nueva lo guarda sin pasos extra.
+Los agregados se recalculan con el verificador en `resumen_lotes.csv` y
+`reporte_verificacion.json`.
 
 ---
 

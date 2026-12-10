@@ -66,7 +66,8 @@
       "registro_shard.json": "parámetros completos y trazabilidad de los pares"
     },
     "registro_global": "lotes/<lote>/estado_shards.csv",
-    "nota_rutas_csv": "Las columnas archivo_imagen y archivo_npy conservan las rutas originales data/processed/<lote>/...; en esta entrega el contenido está archivado bajo lotes/<lote>/... y el nombre de archivo coincide exactamente."
+    "nota_rutas_csv": "Las columnas archivo_imagen y archivo_npy conservan las rutas originales data/processed/<lote>/...; en esta entrega el contenido está archivado bajo lotes/<lote>/... y el nombre de archivo coincide exactamente.",
+    "columna_tiempo": "tiempo_s: segundos de solver por par (cronómetro solo alrededor del baricentro, sin carga de datos, posproceso ni guardado). En las corridas originales se recuperó de los logs; los generadores ya la escriben directamente."
   },
   "lotes": [
     {
@@ -102,6 +103,27 @@
         "paso_8": "src/preprocessing/generar_sinteticas_lotes.py",
         "entrada": "data/processed/Final_preprocessed/step_7/{gamma|invertida}/<VISTA>/datos",
         "salida_original": "data/processed/lotes_v4"
+      },
+      "tiempo_solver_s": {
+        "AP": {
+          "pares": 1390,
+          "min": 1.35,
+          "media": 3.8,
+          "max": 5.61,
+          "total_min": 87.99
+        },
+        "PA": {
+          "pares": 371,
+          "min": 1.23,
+          "media": 3.27,
+          "max": 4.92,
+          "total_min": 20.23
+        },
+        "total": {
+          "pares": 1761,
+          "media": 3.69,
+          "total_min": 108.22
+        }
       }
     },
     {
@@ -138,6 +160,27 @@
         "paso_8": "scripts/generar_sinteticas_lotes_64px.py",
         "entrada": "data/processed/Final_preprocessed_64px/step_7/{gamma|invertida}/<VISTA>/datos",
         "salida_original": "data/processed/lotes_v4_64px"
+      },
+      "tiempo_solver_s": {
+        "AP": {
+          "pares": 1390,
+          "min": 0.33,
+          "media": 1.11,
+          "max": 2.06,
+          "total_min": 25.72
+        },
+        "PA": {
+          "pares": 371,
+          "min": 0.43,
+          "media": 0.96,
+          "max": 1.57,
+          "total_min": 5.95
+        },
+        "total": {
+          "pares": 1761,
+          "media": 1.08,
+          "total_min": 31.68
+        }
       }
     }
   ],
@@ -185,7 +228,63 @@
       "PNG con la resolución esperada",
       "NPY float32 con shape (resolución, resolución) y suma 1.0",
       "todas las filas del registro en estado ok",
-      "SHA-256 de todos los archivos de la entrega"
+      "SHA-256 de todos los archivos de la entrega",
+      "estadísticas de tiempo de solver por par (tiempo_s) y su total por vista"
     ]
+  },
+  "mediciones_tiempo": {
+    "columna": "tiempo_s",
+    "unidad": "segundos",
+    "alcance": "Solo el solver del baricentro: time.perf_counter alrededor de la llamada a POT, con torch.cuda.synchronize() antes y después en GPU. No incluye carga de datos, posproceso, CLAHE ni guardado de PNG/NPY.",
+    "precision": "2 decimales (valor tal como quedó en el log de la corrida)",
+    "fuente": [
+      "results/lotes_v4_run.log",
+      "results/lotes_v4_64px_run.log"
+    ],
+    "nota": "Los logs de corrida no se versionan (results/*.log está en .gitignore). El tiempo por par se incorporó a los registros de la entrega a partir de esos logs; las corridas futuras lo guardan directamente porque los dos generadores ya incluyen la columna tiempo_s.",
+    "totales": {
+      "lotes_v4": {
+        "AP": {
+          "pares": 1390,
+          "min": 1.35,
+          "media": 3.8,
+          "max": 5.61,
+          "total_min": 87.99
+        },
+        "PA": {
+          "pares": 371,
+          "min": 1.23,
+          "media": 3.27,
+          "max": 4.92,
+          "total_min": 20.23
+        },
+        "total": {
+          "pares": 1761,
+          "media": 3.69,
+          "total_min": 108.22
+        }
+      },
+      "lotes_v4_64px": {
+        "AP": {
+          "pares": 1390,
+          "min": 0.33,
+          "media": 1.11,
+          "max": 2.06,
+          "total_min": 25.72
+        },
+        "PA": {
+          "pares": 371,
+          "min": 0.43,
+          "media": 0.96,
+          "max": 1.57,
+          "total_min": 5.95
+        },
+        "total": {
+          "pares": 1761,
+          "media": 1.08,
+          "total_min": 31.68
+        }
+      }
+    }
   }
 }

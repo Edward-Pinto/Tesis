@@ -10,7 +10,8 @@ Comprueba, para cada lote y vista:
   * Que todos los PNG tengan la resolución esperada (224x224 o 64x64).
   * Que todos los NPY tengan shape (resolución, resolución), dtype float32 y
     suma 1.0 (la masa del baricentro).
-  * Estadísticas de iteraciones Sinkhorn, saturación y suma reportada.
+  * Estadísticas de iteraciones Sinkhorn, saturación, suma reportada y tiempo de
+    solver por par (`tiempo_s`, columna opcional).
 
 Opcionalmente escribe:
   * `lotes/reporte_verificacion.json`  (siempre)
@@ -52,6 +53,7 @@ TOL_SUMA = 1e-4
 COLUMNAS_RESUMEN = [
     "lote", "resolucion", "vista", "pares", "png", "npy", "errores",
     "niter_min", "niter_max", "niter_media", "frac_saturada_max",
+    "tiempo_s_min", "tiempo_s_media", "tiempo_s_max", "tiempo_s_total",
     "suma_bary_min", "suma_bary_max", "bytes",
 ]
 
@@ -171,6 +173,14 @@ def analizar_vista(carpeta_lote: Path, vista: str, filas: list[dict],
         resumen["suma_min"] = min(sumas)
         resumen["suma_max"] = max(sumas)
 
+    # --- Tiempo de solver por par (columna opcional) ---
+    tiempos = [float(f["tiempo_s"]) for f in filas
+               if f.get("tiempo_s") not in (None, "", "nan")]
+    resumen["tiempo_s_min"] = min(tiempos) if tiempos else None
+    resumen["tiempo_s_media"] = round(sum(tiempos) / len(tiempos), 2) if tiempos else None
+    resumen["tiempo_s_max"] = max(tiempos) if tiempos else None
+    resumen["tiempo_s_total"] = round(sum(tiempos), 2) if tiempos else None
+
     # --- Controles de contenido del CSV ---
     estados: dict[str, int] = {}
     for fila in filas:
@@ -230,6 +240,8 @@ def analizar_lote(carpeta_lote: Path, manifiesto: dict | None,
     niter = [float(f["niter"]) for f in filas if f.get("niter")]
     frac = [float(f["frac_saturada"]) for f in filas if f.get("frac_saturada")]
     sumas = [float(f["suma_bary"]) for f in filas if f.get("suma_bary")]
+    tiempos = [float(f["tiempo_s"]) for f in filas
+               if f.get("tiempo_s") not in (None, "", "nan")]
 
     errores = []
     for vista, datos in por_vista.items():
@@ -249,6 +261,10 @@ def analizar_lote(carpeta_lote: Path, manifiesto: dict | None,
         "niter_min": int(min(niter)),
         "niter_max": int(max(niter)),
         "niter_media": round(sum(niter) / len(niter), 1),
+        "tiempo_s_min": min(tiempos) if tiempos else None,
+        "tiempo_s_media": round(sum(tiempos) / len(tiempos), 2) if tiempos else None,
+        "tiempo_s_max": max(tiempos) if tiempos else None,
+        "tiempo_s_total": round(sum(tiempos), 2) if tiempos else None,
         "frac_saturada_max": max(frac),
         "suma_bary_min": min(sumas),
         "suma_bary_max": max(sumas),
@@ -276,6 +292,10 @@ def escribir_resumen(reporte: dict) -> None:
                     "niter_max": lote["niter_max"],
                     "niter_media": lote["niter_media"],
                     "frac_saturada_max": lote["frac_saturada_max"],
+                    "tiempo_s_min": d["tiempo_s_min"],
+                    "tiempo_s_media": d["tiempo_s_media"],
+                    "tiempo_s_max": d["tiempo_s_max"],
+                    "tiempo_s_total": d["tiempo_s_total"],
                     "suma_bary_min": lote["suma_bary_min"],
                     "suma_bary_max": lote["suma_bary_max"],
                     "bytes": d["bytes"],
@@ -284,9 +304,13 @@ def escribir_resumen(reporte: dict) -> None:
 
 def escribir_checksums() -> int:
     archivos = [p for p in LOTES_DIR.rglob("*") if p.is_file()]
-    # No incluir el propio archivo de checksums ni reportes que cambian al correr.
+    # No incluir el propio archivo de checksums ni reportes que cambian al correr,
+    # ni artefactos de Python (__pycache__, .pyc).
     excluir = {CHECKSUMS, REPORTE, RESUMEN}
-    archivos = [p for p in archivos if p not in excluir]
+    archivos = [p for p in archivos
+                if p not in excluir
+                and "__pycache__" not in p.parts
+                and p.suffix not in {".pyc", ".pyo"}]
     archivos.sort(key=lambda p: p.relative_to(LOTES_DIR).as_posix())
     with CHECKSUMS.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
