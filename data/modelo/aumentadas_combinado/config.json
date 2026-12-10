@@ -1,0 +1,26 @@
+{
+  "modo": "combinado",
+  "n": 1761,
+  "n_fuentes": 1761,
+  "semilla": 42,
+  "tamano": 224,
+  "entrada_png": [
+    "lotes\\lotes_v4"
+  ],
+  "ecualizar": false,
+  "clase": "Lung Opacity",
+  "particion": null,
+  "parametros": {
+    "rot_max": 15.0,
+    "trasl_max": 0.05,
+    "zoom_min": 0.9,
+    "zoom_max": 1.1,
+    "contraste_min": 0.9,
+    "contraste_max": 1.1,
+    "brillo_max": 0.1,
+    "recorte_prob": 0.5,
+    "recorte_min": 0.85,
+    "recorte_max": 1.0,
+    "flip_h": false
+  }
+}
