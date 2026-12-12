@@ -134,6 +134,98 @@ cualquier carpeta de trabajo.
 
 ---
 
+## Aumentación y clasificación
+
+Experimento final: se entrena el **mismo** clasificador (transfer learning, ResNet50 o
+EfficientNet-B0) sobre cuatro versiones del conjunto de entrenamiento y se evalúa en un
+test fijo de imágenes reales. Solo cambia el aumento:
+
+| Versión | Entrenamiento |
+|:---|:---|
+| `base` | radiografías reales de train, sin aumento |
+| `tradicional` | base + N imágenes con aumento clásico (rotación, zoom, recorte, brillo/contraste) de `Lung Opacity` |
+| `baricentro` | base + N baricentros de Wasserstein (`lotes/lotes_v4`) |
+| `combinado` | base + N baricentros con las mismas transformaciones clásicas |
+
+Las tres versiones aumentadas usan **exactamente el mismo N** de imágenes sintéticas
+(por defecto, el mínimo disponible entre ellas). `val` y `test` son fijos y solo contienen
+imágenes reales. `construir_datasets.py` aborta si alguna imagen sintética proviene de una
+radiografía de test o de la reserva de validación (verificación de fuga de datos).
+
+### De dónde salen las imágenes
+
+| Entrada | Origen | Parámetro |
+|:---|:---|:---|
+| Radiografías reales (PNG) | carpeta que deja `src/evaluation/convertir_dicom_a_png.py`; archivos `<patientId>.png`, se buscan también en subcarpetas (`AP/`, `PA/`) | `--png-dir` (aumentación) y `--reales` (manifiestos) |
+| Baricentros de Wasserstein | `lotes/lotes_v4/**/imagenes/*.png` (224×224) o `lotes/lotes_v4_64px/` | `--entrada-png` / `--baricentros` |
+| Partición train/val/test | `data/processed/particion.csv` | `--particion` |
+| Pares (verificación de fuga) | `data/processed/manifiesto_pares_v4.csv` | `--pares` |
+
+No se pasan DICOM: todo parte de PNG. Usa **una sola resolución por corrida** (no mezcles
+`lotes_v4` y `lotes_v4_64px`: comparten los mismos `pair_id`). Para 64 px, pasa
+`--tamano 64` a `classic_augmentation.py` y a `entrenar.py`, y usa PNG reales de 64 px.
+
+### Dónde se guardan las imágenes y resultados nuevos
+
+| Qué | Ruta |
+|:---|:---|
+| Imágenes aumentadas (versión `tradicional`) | `data/modelo/aumentadas_ros/imagenes/*.png` + `manifiesto.csv` + `config.json` |
+| Imágenes aumentadas (versión `combinado`) | `data/modelo/aumentadas_combinado/imagenes/*.png` + `manifiesto.csv` + `config.json` |
+| Manifiestos de las 4 versiones | `data/modelo/manifiestos/` → `base_train.csv`, `tradicional_train.csv`, `baricentro_train.csv`, `combinado_train.csv`, `val.csv`, `test.csv`, `resumen.json` |
+| Corridas de entrenamiento | `resultados/modelo/<version>_<arq>_<esquema>_s<semilla>/` → `config.json`, `historial.csv`, `mejor.pt`, `metricas.json`, `predicciones_test.csv` |
+| Comparación final | `resultados/modelo/comparacion/` → `metricas_ic.csv`, `mcnemar.csv`, `comparacion.md` |
+
+La versión `baricentro` no genera imágenes nuevas: usa directamente los PNG de `lotes/`.
+Las imágenes aumentadas llevan el nombre `aug_<n>_<origen>.png`; `origen` es el
+`patientId` (modo `ros`) o el `pair_id` (modo `combinado`), y el `manifiesto.csv` guarda los
+parámetros de cada transformación. `data/modelo/` y `resultados/modelo/` no se versionan
+(añádelos a `.gitignore`).
+
+### Comandos
+
+Desde la raíz del proyecto:
+
+```bash
+# 1. Aumentación clásica sobre radiografías reales (versión tradicional)
+python src/augmentation/classic_augmentation.py --modo ros \
+    --png-dir <carpeta_png_reales> \
+    --igualar-con lotes/lotes_v4 \
+    --salida data/modelo/aumentadas_ros
+
+# 2. Aumentación clásica sobre los baricentros (versión combinado)
+python src/augmentation/classic_augmentation.py --modo combinado \
+    --entrada-png lotes/lotes_v4 \
+    --salida data/modelo/aumentadas_combinado
+
+# 3. Manifiestos de las 4 versiones (+ verificación de fuga)
+python src/augmentation/construir_datasets.py --reales <carpeta_png_reales>
+
+# 4. Prueba rápida (pocos datos, sin descargar pesos)
+python src/modelo/entrenar.py --version base --humo --sin-preentrenar
+
+# 5. Entrenamiento: una corrida por versión (misma semilla e hiperparámetros)
+python src/modelo/entrenar.py --version base        --arquitectura resnet50 --esquema binario
+python src/modelo/entrenar.py --version tradicional --arquitectura resnet50 --esquema binario
+python src/modelo/entrenar.py --version baricentro  --arquitectura resnet50 --esquema binario
+python src/modelo/entrenar.py --version combinado   --arquitectura resnet50 --esquema binario
+
+# 6. Comparación: IC 95 % por bootstrap y McNemar exacto con corrección de Holm
+python src/modelo/comparar.py resultados/modelo/base_* resultados/modelo/tradicional_* \
+    resultados/modelo/baricentro_* resultados/modelo/combinado_* \
+    --salida resultados/modelo/comparacion
+```
+
+Opciones útiles: `--n` (número de sintéticas), `--semilla`, `--flip` (permite volteo
+horizontal, desactivado por defecto porque invierte la anatomía), `--ecualizar` (modo `ros`),
+`--esquema 3clases`, `--arquitectura efficientnet_b0`, `--sobrescribir` para regenerar una
+carpeta de aumentación existente.
+
+Dependencias adicionales: `torch`, `torchvision`, `scipy`, `opencv-python`, `pandas`
+(añadir a `requirements.txt`; `tabulate` es opcional para las tablas en Markdown).
+
+
+---
+
 ## Resultados principales
 
 ### Manifiestos
